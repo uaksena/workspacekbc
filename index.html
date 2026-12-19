@@ -1,0 +1,1468 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Workspace Learning KBC &amp; Deep Learning — Kepala Madrasah</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              950: '#022c22', 900: '#064e3b', 800: '#065f46', 700: '#047857',
+              600: '#059669', 500: '#10b981', 200: '#a7f3d0', 100: '#d1fae5', 50: '#ecfdf5',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { background-color: #f8fafc; color: #0f172a; -webkit-tap-highlight-color: transparent; }
+    .fade-in { animation: fadeIn 0.25s ease-out forwards; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff !important; }
+      .print-card { box-shadow: none !important; border: 1px solid #cbd5e1 !important; page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-brand-700 selection:text-white">
+
+  <!-- ================= HEADER UTAMA ================= -->
+  <header class="bg-gradient-to-r from-brand-950 via-brand-900 to-brand-800 text-white shadow-lg border-b border-brand-700/50 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <button type="button" onclick="openView('home')" class="flex items-center gap-3 text-left group">
+          <div class="w-11 h-11 rounded-2xl bg-white/10 backdrop-blur border border-white/20 flex items-center justify-center shrink-0 group-hover:bg-white/20 transition">
+            <svg class="w-6 h-6 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase bg-amber-500/20 text-amber-300 border border-amber-400/30">
+                BDK Makassar &bull; Kemenag RI
+              </span>
+              <span class="text-xs text-emerald-200/90 hidden sm:inline">Narasumber: Muh. Zainal</span>
+            </div>
+            <h1 class="font-display font-extrabold text-base sm:text-lg tracking-tight mt-0.5">
+              Learning Journey KBC &amp; Deep Learning
+            </h1>
+          </div>
+        </button>
+
+        <div class="flex items-center gap-2">
+          <div class="px-3 py-1.5 rounded-xl bg-white/10 border border-white/15 text-xs font-semibold flex items-center gap-1.5">
+            <span>Progres:</span>
+            <span id="topProgressCount" class="text-amber-300 font-bold">0/11</span>
+          </div>
+          <button type="button" onclick="openView('home')" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-semibold transition">
+            🏠 Home
+          </button>
+          <button id="btnOpenSettings" type="button" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-semibold transition">
+            ⚙️ API
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= KONTEN UTAMA ================= -->
+  <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 flex-1 space-y-6">
+
+    <!-- ================= VIEW: HOME (LEARNING JOURNEY) ================= -->
+    <div id="view-home" class="view-panel fade-in space-y-8">
+
+      <!-- Section 1: Hero Banner -->
+      <section class="bg-white rounded-3xl shadow-xs border border-slate-200/90 overflow-hidden">
+        <div class="p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="max-w-2xl">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-50 text-brand-800 border border-brand-200 text-xs font-bold mb-3">
+              Pelatihan Kepala Madrasah (RA, MI, MTs, MA/MAK)
+            </span>
+            <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 leading-tight">
+              Selamat Datang di Ruang Belajar <span class="text-brand-700">Kurikulum Berbasis Cinta</span> &amp; Deep Learning
+            </h2>
+            <p class="text-sm sm:text-base text-slate-600 mt-2.5 leading-relaxed">
+              Ikuti alur belajar bertahap mulai dari <strong>Pre-Test</strong>, <strong>7 Materi Pelatihan</strong> terstruktur, <strong>Self-Assessment 23 Sub-Indikator</strong>, hingga <strong>Rekap Portofolio</strong> siap cetak.
+            </p>
+            <div class="mt-5 flex flex-wrap gap-3">
+              <button type="button" onclick="openView('pretest')" class="px-5 py-2.5 rounded-xl bg-brand-800 hover:bg-brand-900 text-white text-sm font-bold shadow-sm transition">
+                🚀 Mulai dari Pre-Test
+              </button>
+              <button type="button" onclick="openView('posttest')" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-sm font-bold shadow-sm transition">
+                🏁 Post-Test
+              </button>
+              <button type="button" onclick="openView('rekap')" class="px-5 py-2.5 rounded-xl bg-white hover:bg-slate-50 text-brand-900 border border-slate-300 text-sm font-bold shadow-xs transition">
+                📁 Rekap Saya
+              </button>
+              <button type="button" onclick="openView('rekap'); setTimeout(() => window.print(), 250);" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 text-sm font-bold shadow-xs transition">
+                🖨️ Cetak PDF
+              </button>
+              <button type="button" onclick="fillAllSimulation()" class="px-5 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-brand-900 border border-brand-300 text-sm font-bold shadow-xs transition">
+                ✨ Isi Simulasi Semua
+              </button>
+            </div>
+          </div>
+
+          <div class="bg-slate-50 rounded-2xl border border-slate-200 p-5 shrink-0 lg:w-72">
+            <div class="text-xs font-bold text-slate-500 uppercase tracking-wider">Progres Belajar Anda</div>
+            <div class="mt-2 flex items-baseline gap-2">
+              <span id="homeProgressPct" class="font-display text-3xl font-extrabold text-brand-900">0%</span>
+              <span id="homeProgressText" class="text-xs font-semibold text-slate-500">0 dari 11 tagihan</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden mt-3">
+              <div id="homeProgressBar" class="h-full bg-brand-600 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+            <p class="text-[11px] text-slate-500 mt-2.5">Data identitas &amp; progres tersimpan otomatis di perangkat Anda.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: Bilah Identitas Peserta -->
+      <section class="bg-white rounded-2xl shadow-xs border border-slate-200/90 p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div class="flex items-center gap-2">
+            <div class="w-2.5 h-2.5 rounded-full bg-brand-600"></div>
+            <h3 class="font-display text-xs sm:text-sm font-bold text-slate-800 uppercase tracking-wide">
+              Langkah 1: Identitas Peserta Diklat (Wajib Diisi Sekali)
+            </h3>
+          </div>
+          <span id="identityStatus" class="text-xs font-medium text-amber-700 bg-amber-50 border border-amber-200 px-2.5 py-0.5 rounded-full">
+            Lengkapi Jenjang &amp; Nama
+          </span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+          <div>
+            <label for="idJenjang" class="block text-xs font-semibold text-slate-700 mb-1">Jenjang Madrasah <span class="text-rose-500">*</span></label>
+            <select id="idJenjang" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm font-medium focus:bg-white focus:border-brand-600 outline-none transition">
+              <option value="">— Pilih Jenjang —</option>
+              <option value="RA">RA (Raudhatul Athfal)</option>
+              <option value="MI">MI (Madrasah Ibtidaiyah)</option>
+              <option value="MTS">MTs (Madrasah Tsanawiyah)</option>
+              <option value="MA_MAK">MA / MAK</option>
+            </select>
+          </div>
+          <div>
+            <label for="idNama" class="block text-xs font-semibold text-slate-700 mb-1">Nama Lengkap &amp; Gelar <span class="text-rose-500">*</span></label>
+            <input id="idNama" type="text" placeholder="Drs. H. Ahmad Fauzi, M.Pd." class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm focus:bg-white focus:border-brand-600 outline-none transition" />
+          </div>
+          <div>
+            <label for="idNip" class="block text-xs font-semibold text-slate-700 mb-1">NIP (18 Digit)</label>
+            <input id="idNip" type="text" inputmode="numeric" maxlength="18" placeholder="197504122000031002" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm focus:bg-white focus:border-brand-600 outline-none transition" />
+          </div>
+          <div>
+            <label for="idMadrasah" class="block text-xs font-semibold text-slate-700 mb-1">Asal Madrasah</label>
+            <input id="idMadrasah" type="text" placeholder="MTsN 1 Maros" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm focus:bg-white focus:border-brand-600 outline-none transition" />
+          </div>
+          <div>
+            <label for="idKabKota" class="block text-xs font-semibold text-slate-700 mb-1">Kabupaten / Kota</label>
+            <input id="idKabKota" type="text" placeholder="Kab. Maros" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm focus:bg-white focus:border-brand-600 outline-none transition" />
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: Peta Perjalanan Belajar (Grid Cards) -->
+      <section>
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-brand-700">Alur Pembelajaran</span>
+            <h3 class="font-display text-lg sm:text-xl font-bold text-slate-900 mt-0.5">Pilih Tahap / Kartu Materi</h3>
+          </div>
+          <p class="text-xs text-slate-500">Klik salah satu kartu untuk membuka isi materi &amp; lembar kerja secara fokus.</p>
+        </div>
+        <div id="journeyCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </section>
+
+    </div>
+
+    <!-- ================= VIEW: PRE-TEST ================= -->
+    <div id="view-pretest" class="view-panel hidden fade-in space-y-5">
+      <div class="flex items-center justify-between gap-3">
+        <button type="button" onclick="openView('home')" class="px-3.5 py-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-xs font-bold text-slate-700 shadow-2xs transition">
+          ← Kembali ke Home
+        </button>
+        <button type="button" onclick="openView('mp1')" class="px-3.5 py-2 rounded-xl bg-brand-100 hover:bg-brand-200 text-xs font-bold text-brand-900 transition">
+          Lanjut ke Materi 1 ➔
+        </button>
+      </div>
+      <div class="bg-white rounded-2xl shadow-xs border border-slate-200 p-5 sm:p-6">
+        <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+          <div>
+            <span class="text-xs font-bold text-amber-700 bg-amber-50 border border-amber-200 px-2.5 py-0.5 rounded-full">Diagnostik Awal</span>
+            <h2 class="font-display text-lg font-bold text-slate-900 mt-1.5">Pre-Test (10 Soal Pilihan Ganda)</h2>
+          </div>
+          <span id="preTestScoreBadge" class="hidden px-3 py-1 rounded-xl bg-emerald-100 text-emerald-900 text-xs font-bold"></span>
+        </div>
+        <div id="preTestContainer" class="mt-4 space-y-4"></div>
+        <div class="mt-6 flex justify-end">
+          <button id="btnSubmitPreTest" type="button" class="px-6 py-3 rounded-xl bg-brand-800 hover:bg-brand-900 text-white text-sm font-bold shadow-md transition">
+            🚀 Kirim Jawaban Pre-Test
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= VIEW: MP 1 ================= -->
+    <div id="view-mp1" class="view-panel hidden fade-in space-y-5">
+      <div class="flex items-center justify-between gap-3">
+        <button type="button" onclick="openView('home')" class="px-3.5 py-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-xs font-bold text-slate-700">← Kembali ke Home</button>
+        <button type="button" onclick="openView('mp2')" class="px-3.5 py-2 rounded-xl bg-brand-100 hover:bg-brand-200 text-xs font-bold text-brand-900">Lanjut ke Materi 2 ➔</button>
+      </div>
+      <div id="mp1Content"></div>
+    </div>
+
+    <!-- ================= VIEW: MP 2 (SELF-ASSESSMENT BERTAHAP) ================= -->
+    <div id="view-mp2" class="view-panel hidden fade-in space-y-5">
+      <div class="flex items-center justify-between gap-3 no-print">
+        <button type="button" onclick="openView('home')" class="px-3.5 py-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-xs font-bold text-slate-700">← Kembali ke Home</button>
+        <button type="button" onclick="openView('mp3')" class="px-3.5 py-2 rounded-xl bg-brand-100 hover:bg-brand-200 text-xs font-bold text-brand-900">Lanjut ke Materi 3 ➔</button>
+      </div>
+
+      <div class="bg-white rounded-2xl shadow-xs border border-slate-200 p-5 sm:p-6">
+        <span class="text-xs font-bold uppercase tracking-wider text-brand-700">Materi 2 &bull; Perdirjen GTK 7327/2023</span>
+        <h2 class="font-display text-lg sm:text-xl font-bold text-slate-900 mt-0.5">Model Kompetensi Kepala Madrasah (Self-Assessment)</h2>
+        <p class="text-sm text-slate-600 mt-1">Pilih tab domain di bawah agar pengisian 23 sub-indikator lebih ringan dan fokus per bagian.</p>
+
+        <!-- Sub-Tab SA -->
+        <div class="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-4 no-print">
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-satab="Kepribadian" class="sa-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-brand-800 text-white transition">A. Kepribadian (9)</button>
+            <button type="button" data-satab="Sosial" class="sa-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">B. Sosial (7)</button>
+            <button type="button" data-satab="Profesional" class="sa-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">C. Profesional (7)</button>
+            <button type="button" data-satab="Ringkasan" class="sa-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-amber-100 text-amber-900 hover:bg-amber-200 transition">📊 Hasil, Prioritas &amp; Kirim</button>
+          </div>
+          <button type="button" onclick="fillSASimulation()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-50 text-brand-900 border border-brand-300 hover:bg-emerald-100 transition">
+            ✨ Isi Simulasi SA
+          </button>
+        </div>
+      </div>
+
+      <!-- Panel Domain SA -->
+      <div id="saDomainPanel" class="bg-white rounded-2xl shadow-xs border border-slate-200 p-5 sm:p-6">
+        <div class="flex items-center justify-between pb-3 border-b border-slate-100 mb-4">
+          <h3 id="saDomainTitle" class="font-display font-bold text-base text-slate-900">A. Kompetensi Kepribadian</h3>
+          <span class="text-[11px] font-semibold text-slate-500">Skor 1 (Paham) s.d. 5 (Ahli)</span>
+        </div>
+        <div id="saIndicatorsContainer" class="space-y-3"></div>
+        <div class="mt-5 flex justify-end">
+          <button type="button" id="btnSaNextTab" class="px-5 py-2.5 rounded-xl bg-brand-800 hover:bg-brand-900 text-white text-xs sm:text-sm font-bold transition">
+            Lanjut ke Bagian Berikutnya ➔
+          </button>
+        </div>
+      </div>
+
+      <!-- Panel Ringkasan & Kirim SA -->
+      <div id="saSummaryPanel" class="hidden space-y-5">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs">
+            <div class="text-xs font-semibold text-slate-500">Indeks Total</div>
+            <div class="mt-1 flex items-baseline gap-1.5"><span id="avgTotal" class="font-display font-extrabold text-2xl text-brand-900">3.00</span><span class="text-xs text-slate-500">/ 5.00</span></div>
+            <div id="avgTotalPct" class="text-[11px] text-brand-700 font-semibold">60% Penguasaan</div>
+          </div>
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs">
+            <div class="text-xs font-semibold text-slate-500">Kepribadian (9)</div>
+            <div class="mt-1 flex items-baseline gap-1.5"><span id="avgKepribadian" class="font-display font-extrabold text-2xl text-emerald-700">3.00</span><span class="text-xs text-slate-500">/ 5.00</span></div>
+          </div>
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs">
+            <div class="text-xs font-semibold text-slate-500">Sosial (7)</div>
+            <div class="mt-1 flex items-baseline gap-1.5"><span id="avgSosial" class="font-display font-extrabold text-2xl text-teal-700">3.00</span><span class="text-xs text-slate-500">/ 5.00</span></div>
+          </div>
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs">
+            <div class="text-xs font-semibold text-slate-500">Profesional (7)</div>
+            <div class="mt-1 flex items-baseline gap-1.5"><span id="avgProfesional" class="font-display font-extrabold text-2xl text-sky-700">3.00</span><span class="text-xs text-slate-500">/ 5.00</span></div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <div class="lg:col-span-5 bg-white rounded-2xl shadow-xs border border-slate-200 p-5 print-card">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <h3 class="font-display font-bold text-sm text-slate-900">Profil 3 Domain</h3>
+              <div class="inline-flex rounded-lg border border-slate-200 p-0.5 bg-slate-50 text-[11px] no-print">
+                <button id="btnChartRadar" type="button" onclick="switchChartType('radar')" class="px-2 py-1 rounded font-semibold bg-white text-brand-800">Radar</button>
+                <button id="btnChartBar" type="button" onclick="switchChartType('bar')" class="px-2 py-1 rounded font-semibold text-slate-600">Batang</button>
+              </div>
+            </div>
+            <div class="relative h-[240px]"><canvas id="saChart"></canvas></div>
+          </div>
+
+          <div class="lg:col-span-7 bg-white rounded-2xl shadow-xs border border-slate-200 p-5 print-card space-y-4">
+            <h3 class="font-display text-base font-bold text-slate-900">Bukti Praktik Baik &amp; 2 Prioritas RTL</h3>
+            <textarea id="saBukti" rows="2" placeholder="Tuliskan bukti praktik baik yang sudah berjalan..." class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2 text-sm outline-none focus:border-brand-600"></textarea>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <div class="p-3.5 rounded-xl bg-brand-50/50 border border-brand-200 space-y-2">
+                <label class="block text-xs font-bold text-brand-900">Prioritas 1</label>
+                <select id="saPrio1" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs outline-none"></select>
+                <textarea id="saAksi1" rows="2" placeholder="Rencana aksi konkret 1..." class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs outline-none"></textarea>
+              </div>
+              <div class="p-3.5 rounded-xl bg-amber-50/50 border border-amber-200 space-y-2">
+                <label class="block text-xs font-bold text-amber-900">Prioritas 2</label>
+                <select id="saPrio2" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs outline-none"></select>
+                <textarea id="saAksi2" rows="2" placeholder="Rencana aksi konkret 2..." class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs outline-none"></textarea>
+              </div>
+            </div>
+            <div class="flex justify-end no-print">
+              <button id="btnSubmitSA" type="button" class="px-6 py-3 rounded-xl bg-brand-800 hover:bg-brand-900 text-white text-sm font-bold shadow-md transition">
+                🚀 Kirim Hasil Self-Assessment (LK 2.1)
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= VIEW: MP 3 ================= -->
+    <div id="view-mp3" class="view-panel hidden fade-in space-y-5">
+      <div class="flex items-center justify-between gap-3">
+        <button type="button" onclick="openView('home')" class="px-3.5 py-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-xs font-bold text-slate-700">← Kembali ke Home</button>
+        <button type="button" onclick="openView('mp4')" class="px-3.5 py-2 rounded-xl bg-brand-100 hover:bg-brand-200 text-xs font-bold text-brand-900">Lanjut ke Materi 4 ➔</button>
+      </div>
+      <div id="mp3Content"></div>
+    </div>
+
+    <!-- ================= VIEW: MP 4 ================= -->
+    <div id="view-mp4" class="view-panel hidden fade-in space-y-5">
+      <div class="flex items-center justify-between gap-3">
+        <button type="button" onclick="openView('home')" class="px-3.5 py-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-xs font-bold text-slate-700">← Kembali ke Home</button>
+        <button type="button" onclick="openView('mp5')" class="px-3.5 py-2 rounded-xl bg-brand-100 hover:bg-brand-200 text-xs font-bold text-brand-900">Lanjut ke Materi 5 ➔</button>
+      </div>
+      <div id="mp4Content"></div>
+    </div>
+
+    <!-- ================= VIEW: MP 5 (SUB-TAB LK 5.1 & LK 6.1) ================= -->
+    <div id="view-mp5" class="view-panel hidden fade-in space-y-5">
+      <div class="flex items-center justify-between gap-3">
+        <button type="button" onclick="openView('home')" class="px-3.5 py-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-xs font-bold text-slate-700">← Kembali ke Home</button>
+        <button type="button" onclick="openView('mp6')" class="px-3.5 py-2 rounded-xl bg-brand-100 hover:bg-brand-200 text-xs font-bold text-brand-900">Lanjut ke Materi 6 ➔</button>
+      </div>
+      <div class="bg-white rounded-2xl shadow-xs border border-slate-200 p-4 flex flex-wrap gap-2">
+        <button type="button" onclick="switchMp5Tab('lk51')" id="tabMp5_51" class="px-4 py-2 rounded-xl text-xs font-bold bg-brand-800 text-white transition">Bagian 1: LK 5.1 (Perencanaan &amp; SOAR)</button>
+        <button type="button" onclick="switchMp5Tab('lk61')" id="tabMp5_61" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Bagian 2: LK 6.1 (Supervisi &amp; Coaching TIRTA)</button>
+      </div>
+      <div id="mp5Content"></div>
+      <div id="mp5ExtraContent" class="hidden"></div>
+    </div>
+
+    <!-- ================= VIEW: MP 6 ================= -->
+    <div id="view-mp6" class="view-panel hidden fade-in space-y-5">
+      <div class="flex items-center justify-between gap-3">
+        <button type="button" onclick="openView('home')" class="px-3.5 py-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-xs font-bold text-slate-700">← Kembali ke Home</button>
+        <button type="button" onclick="openView('mp7')" class="px-3.5 py-2 rounded-xl bg-brand-100 hover:bg-brand-200 text-xs font-bold text-brand-900">Lanjut ke Materi 7 ➔</button>
+      </div>
+      <div id="mp6Content"></div>
+    </div>
+
+    <!-- ================= VIEW: MP 7 (SUB-TAB RTL, UPLOAD, POST-TEST) ================= -->
+    <div id="view-mp7" class="view-panel hidden fade-in space-y-5">
+      <div class="flex items-center justify-between gap-3">
+        <button type="button" onclick="openView('home')" class="px-3.5 py-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-xs font-bold text-slate-700">← Kembali ke Home</button>
+        <button type="button" onclick="openView('rekap')" class="px-3.5 py-2 rounded-xl bg-brand-100 hover:bg-brand-200 text-xs font-bold text-brand-900">Lihat Rekap Saya ➔</button>
+      </div>
+      <div class="bg-white rounded-2xl shadow-xs border border-slate-200 p-4 flex flex-wrap gap-2">
+        <button type="button" onclick="switchMp7Tab('rtl')" id="tabMp7_rtl" class="px-4 py-2 rounded-xl text-xs font-bold bg-brand-800 text-white transition">1. LK 8.1 (Matriks RTL)</button>
+        <button type="button" onclick="switchMp7Tab('upload')" id="tabMp7_upload" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">2. Unggah Tugas Akhir</button>
+        <button type="button" onclick="switchMp7Tab('posttest')" id="tabMp7_posttest" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">3. Post-Test (10 Soal)</button>
+      </div>
+
+      <div id="mp7PanelRtl"><div id="mp7Content"></div></div>
+
+      <div id="mp7PanelUpload" class="hidden bg-white rounded-2xl shadow-xs border border-slate-200 p-5 sm:p-6">
+        <span class="text-xs font-bold text-brand-700 uppercase tracking-wider">Bukti Karya &amp; Produk Akhir</span>
+        <h3 class="font-display text-base sm:text-lg font-bold text-slate-900 mt-0.5">Unggah File PDF/PPTX Tugas Akhir</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Jenis Dokumen</label>
+            <select id="upJenis" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm outline-none">
+              <option value="SK Tim KBC Madrasah">SK Tim KBC Madrasah</option>
+              <option value="Analisis SOAR">Analisis SOAR</option>
+              <option value="Modul Ajar KBC–Deep Learning">Modul Ajar KBC–Deep Learning</option>
+              <option value="Paparan STAR-C">Paparan STAR-C</option>
+              <option value="Matriks RTL">Matriks RTL</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Tautan Google Drive (Opsional)</label>
+            <input id="upLink" type="url" placeholder="https://drive.google.com/..." class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm outline-none" />
+          </div>
+        </div>
+        <label for="upFile" class="mt-4 flex flex-col items-center justify-center w-full p-5 border-2 border-dashed border-slate-300 rounded-2xl bg-slate-50 hover:bg-brand-50/40 cursor-pointer transition">
+          <span id="upFileName" class="text-xs sm:text-sm font-semibold text-slate-700">Klik untuk memilih file PDF / DOCX / PPTX (Maks. 5 MB)</span>
+          <input id="upFile" type="file" accept=".pdf,.doc,.docx,.ppt,.pptx" class="hidden" />
+        </label>
+        <textarea id="upCatatan" rows="2" placeholder="Catatan singkat (opsional)..." class="mt-4 w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm outline-none"></textarea>
+        <div class="mt-4 flex justify-end">
+          <button id="btnSubmitUpload" type="button" class="px-6 py-3 rounded-xl bg-brand-800 hover:bg-brand-900 text-white text-sm font-bold shadow-md transition">
+            ☁️ Kirim Tugas &amp; Bukti Karya
+          </button>
+        </div>
+      </div>
+
+      <div id="mp7PanelPosttest" class="hidden bg-white rounded-2xl shadow-xs border border-slate-200 p-5 sm:p-6">
+        <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+          <div>
+            <span class="text-xs font-bold text-sky-700 bg-sky-50 border border-sky-200 px-2.5 py-0.5 rounded-full">Evaluasi Akhir</span>
+            <h3 class="font-display text-base sm:text-lg font-bold text-slate-900 mt-1.5">Post-Test (10 Soal Pilihan Ganda)</h3>
+          </div>
+          <span id="postTestScoreBadge" class="hidden px-3 py-1 rounded-xl bg-emerald-100 text-emerald-900 text-xs font-bold"></span>
+        </div>
+        <div id="postTestContainer" class="mt-4 space-y-4"></div>
+        <div class="mt-6 flex justify-end">
+          <button id="btnSubmitPostTest" type="button" class="px-6 py-3 rounded-xl bg-brand-800 hover:bg-brand-900 text-white text-sm font-bold shadow-md transition">
+            🏁 Kirim Jawaban Post-Test
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= VIEW: POST-TEST TERPISAH ================= -->
+    <div id="view-posttest" class="view-panel hidden fade-in space-y-5">
+      <div class="flex items-center justify-between gap-3">
+        <button type="button" onclick="openView('home')" class="px-3.5 py-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-xs font-bold text-slate-700">← Kembali ke Home</button>
+        <button type="button" onclick="openView('rekap')" class="px-3.5 py-2 rounded-xl bg-brand-100 hover:bg-brand-200 text-xs font-bold text-brand-900">Lihat Rekap Saya ➔</button>
+      </div>
+      <div class="bg-white rounded-2xl shadow-xs border border-slate-200 p-5 sm:p-6">
+        <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+          <div>
+            <span class="text-xs font-bold text-sky-700 bg-sky-50 border border-sky-200 px-2.5 py-0.5 rounded-full">Evaluasi Akhir</span>
+            <h2 class="font-display text-lg font-bold text-slate-900 mt-1.5">Post-Test (10 Soal Pilihan Ganda)</h2>
+          </div>
+          <span id="postTestStandaloneScoreBadge" class="hidden px-3 py-1 rounded-xl bg-emerald-100 text-emerald-900 text-xs font-bold"></span>
+        </div>
+        <div id="postTestStandaloneContainer" class="mt-4 space-y-4"></div>
+        <div class="mt-6 flex justify-end">
+          <button id="btnSubmitPostTestStandalone" type="button" class="px-6 py-3 rounded-xl bg-brand-800 hover:bg-brand-900 text-white text-sm font-bold shadow-md transition">
+            🏁 Kirim Jawaban Post-Test
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= VIEW: REKAP SAYA ================= -->
+    <div id="view-rekap" class="view-panel hidden fade-in space-y-5">
+      <div class="flex items-center justify-between gap-3 no-print">
+        <button type="button" onclick="openView('home')" class="px-3.5 py-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-xs font-bold text-slate-700">← Kembali ke Home</button>
+        <button type="button" onclick="window.print()" class="px-4 py-2 rounded-xl bg-brand-800 hover:bg-brand-900 text-white text-xs font-bold transition">🖨️ Cetak Portofolio (PDF)</button>
+      </div>
+      <div class="bg-white rounded-2xl shadow-xs border border-slate-200 p-5 sm:p-6 print-card">
+        <span class="text-xs font-bold uppercase tracking-wider text-brand-700">My Progress</span>
+        <h2 class="font-display text-lg sm:text-xl font-bold text-slate-900 mt-0.5">Rekapitulasi Kelengkapan &amp; Portofolio Peserta</h2>
+        <div id="progressChecklist" class="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-white border-t border-slate-200 mt-auto no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <div>&copy; 2026 Balai Diklat Keagamaan (BDK) Makassar &bull; Kementerian Agama RI</div>
+      <div>Narasumber: Muh. Zainal &bull; Arsitektur Hybrid GitHub Pages + GAS</div>
+    </div>
+  </footer>
+
+  <!-- MODAL PENGATURAN GAS -->
+  <div id="settingsModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center p-4 z-50 no-print">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full p-5 sm:p-6">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="font-display text-base font-bold text-slate-900">Pengaturan Endpoint Google Apps Script</h3>
+        <button id="btnCloseSettings" type="button" class="text-slate-400 hover:text-slate-600 text-xl font-bold">&times;</button>
+      </div>
+      <input id="gasUrlInput" type="url" placeholder="https://script.google.com/macros/s/AKfycb.../exec" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm outline-none focus:border-brand-600" />
+      <div class="mt-4 flex justify-end gap-2">
+        <button id="btnCancelSettings" type="button" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-semibold">Batal</button>
+        <button id="btnSaveSettings" type="button" class="px-4 py-2 rounded-xl bg-brand-800 text-white text-xs font-bold">Simpan URL</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- LOADING & TOAST -->
+  <div id="loadingOverlay" class="fixed inset-0 bg-slate-900/50 hidden items-center justify-center z-50 no-print">
+    <div class="bg-white rounded-2xl shadow-xl px-6 py-4 flex items-center gap-3">
+      <div class="w-5 h-5 border-4 border-brand-200 border-t-brand-700 rounded-full animate-spin"></div>
+      <div class="text-sm font-semibold text-slate-800">Mengirim data ke Google Sheets...</div>
+    </div>
+  </div>
+  <div id="toast" class="fixed bottom-5 right-5 max-w-sm hidden z-50 no-print">
+    <div id="toastBox" class="rounded-2xl shadow-xl px-4 py-3 text-xs sm:text-sm font-semibold text-white flex items-center gap-2">
+      <span id="toastIcon">✅</span><span id="toastMsg"></span>
+    </div>
+  </div>
+
+  <script>
+    const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/GANTI_DENGAN_ID_DEPLOYMENT_ANDA/exec';
+
+    // DATA KARTU LEARNING JOURNEY DI HOME
+    const JOURNEY_CARDS = [
+      { view: 'pretest', badge: 'Tahap 0', icon: '🚀', title: 'Pre-Test Diagnostik', desc: '10 soal pilihan ganda untuk memetakan pemahaman awal sebelum masuk ke materi.', keys: ['PRE_TEST'] },
+      { view: 'mp1', badge: 'Materi 1', icon: '❤️', title: 'Overview Konsep Kurikulum Berbasis Cinta', desc: 'KMA 512/2026, KMA 1503/2025, sinergi Deep Learning & pengisian LK 1.1.', keys: ['LK 1.1'] },
+      { view: 'mp2', badge: 'Materi 2', icon: '🧭', title: 'Model Kompetensi Kepala Madrasah', desc: 'Self-Assessment 23 sub-indikator (3 domain) Perdirjen GTK 7327/2023 (LK 2.1).', keys: ['SA'] },
+      { view: 'mp3', badge: 'Materi 3', icon: '🌱', title: 'Ekosistem Belajar di Madrasah', desc: 'Bedah RPD, lingkungan aman & inklusif, serta 3 tahap pembudayaan nilai (LK 3.1).', keys: ['LK 3.1'] },
+      { view: 'mp4', badge: 'Materi 4', icon: '🤝', title: 'Membangun Jejaring Madrasah', desc: 'Peta 5 lingkaran mitra & refleksi komunikasi empatik wali murid (LK 4.1).', keys: ['LK 4.1'] },
+      { view: 'mp5', badge: 'Materi 5', icon: '⚙️', title: 'Praktik Baik Pengelolaan Madrasah', desc: 'Perencanaan SOAR, 7 modal aset, SK Tim KBC (LK 5.1) & Coaching TIRTA (LK 6.1).', keys: ['LK 5.1', 'LK 6.1'] },
+      { view: 'mp6', badge: 'Materi 6', icon: '🎤', title: 'Presentasi Praktik Baik', desc: 'Sistematika paparan STAR-C & peer review Sandwich Feedback (LK 7.1).', keys: ['LK 7.1'] },
+      { view: 'mp7', badge: 'Materi 7', icon: '🎯', title: 'Rencana Tindak Lanjut', desc: 'Matriks RTL SMART (LK 8.1) & unggah tugas akhir.', keys: ['LK 8.1', 'UPLOAD'] },
+      { view: 'posttest', badge: 'Evaluasi', icon: '🏁', title: 'Post-Test', desc: '10 soal evaluasi akhir setelah menyelesaikan seluruh materi & RTL.', keys: ['POST_TEST'] }
+    ];
+
+    // 23 SUB-INDIKATOR LENGKAP
+    const SA_ITEMS = [
+      { id: 'k111', domain: 'Kepribadian', label: '1.1.1 Memaknai & mengamalkan tujuan kepemimpinan madrasah berlandaskan prinsip moral, keteladanan (qudwah), serta cinta kepada Allah SWT & Rasul-Nya (Cinta Spiritual).' },
+      { id: 'k112', domain: 'Kepribadian', label: '1.1.2 Mengelola emosi dengan sabar, tenang, dan penuh kasih sayang saat menghadapi tekanan, konflik, maupun perbedaan pendapat (Cinta Personal).' },
+      { id: 'k113', domain: 'Kepribadian', label: '1.1.3 Menegakkan kode etik dan integritas kepemimpinan secara adil, jujur, dan memuliakan martabat setiap warga madrasah.' },
+      { id: 'k121', domain: 'Kepribadian', label: '1.2.1 Melakukan refleksi diri secara rutin untuk memetakan kekuatan dan kebutuhan pengembangan kepemimpinan yang berpusat pada peserta didik.' },
+      { id: 'k122', domain: 'Kepribadian', label: '1.2.2 Mengembangkan kapasitas diri secara adaptif dan terbuka terhadap umpan balik guru, murid, maupun pengawas (Cinta Intelektual).' },
+      { id: 'k123', domain: 'Kepribadian', label: '1.2.3 Menerapkan hasil refleksi dan pengembangan diri secara berkelanjutan untuk meningkatkan kualitas pembelajaran dan pembudayaan nilai cinta.' },
+      { id: 'k131', domain: 'Kepribadian', label: '1.3.1 Mengedepankan empati dan kepekaan nurani terhadap kondisi psikologis maupun latar belakang peserta didik (Cinta Sosial).' },
+      { id: 'k132', domain: 'Kepribadian', label: '1.3.2 Menghormati hak-hak peserta didik untuk didengar suaranya, berekspresi, dan berkembang sesuai fitrah serta potensinya.' },
+      { id: 'k133', domain: 'Kepribadian', label: '1.3.3 Memastikan keselamatan fisik dan keamanan psikis peserta didik (bebas perundungan dan kekerasan).' },
+      { id: 's211', domain: 'Sosial', label: '2.1.1 Memberdayakan guru & tendik melalui pendampingan yang humanis dan apresiatif untuk mengimplementasikan KBC & Deep Learning.' },
+      { id: 's212', domain: 'Sosial', label: '2.1.2 Memberdayakan orang tua/wali murid sebagai mitra sejajar dalam menyelaraskan pembiasaan nilai cinta di madrasah dan rumah.' },
+      { id: 's221', domain: 'Sosial', label: '2.2.1 Membangun komunikasi efektif yang empatik, terbuka, dan non-diskriminatif dengan seluruh warga madrasah.' },
+      { id: 's222', domain: 'Sosial', label: '2.2.2 Mengorganisasikan tugas dan tim kerja (termasuk Tim KBC) secara partisipatif dan kolaboratif berdasarkan kekuatan individu.' },
+      { id: 's223', domain: 'Sosial', label: '2.2.3 Menumbuhkan inisiatif dan semangat gotong royong untuk mencapai visi madrasah ramah anak & penuh cinta (Cinta Kebangsaan).' },
+      { id: 's231', domain: 'Sosial', label: '2.3.1 Berpartisipasi aktif dalam organisasi profesi (KKM/Pokjawas) dan jejaring lintas sektor (tokoh agama, Puskesmas, Dinas LH).' },
+      { id: 's232', domain: 'Sosial', label: '2.3.2 Berbagi praktik baik (best practice) dan karya inovasi kepemimpinan madrasah berbasis nilai cinta kepada rekan sejawat.' },
+      { id: 'p311', domain: 'Profesional', label: '3.1.1 Memimpin perumusan dan perwujudan visi madrasah penuh cinta yang berpusat pada peserta didik bersama seluruh warga madrasah.' },
+      { id: 'p312', domain: 'Profesional', label: '3.1.2 Mengembangkan kebiasaan belajar sepanjang hayat dan pembudayaan nilai cinta (knowing, feeling, acting).' },
+      { id: 'p313', domain: 'Profesional', label: '3.1.3 Mengelola Komunitas Belajar (PLC) guru berbasis data (Rapor Pendidikan) untuk meningkatkan kualitas pembelajaran mendalam.' },
+      { id: 'p321', domain: 'Profesional', label: '3.2.1 Membudayakan lingkungan belajar aman, nyaman, inklusif, demokratis, serta peduli kelestarian alam (Cinta Ekologis / Ekoteologi).' },
+      { id: 'p322', domain: 'Profesional', label: '3.2.2 Melaksanakan kepemimpinan pembelajaran (KOM, supervisi klinis coaching TIRTA, asesmen proses, pelaporan).' },
+      { id: 'p331', domain: 'Profesional', label: '3.3.1 Menelusuri dan memetakan 7 modal utama aset madrasah untuk perencanaan program KBC.' },
+      { id: 'p332', domain: 'Profesional', label: '3.3.2 Mengelola sumber daya dan anggaran madrasah (RKM/RKAM) secara efektif untuk peningkatan mutu pembelajaran & karakter.' },
+      { id: 'p333', domain: 'Profesional', label: '3.3.3 Mengelola sumber daya dan anggaran madrasah secara transparan dan akuntabel.' }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      { q: 'Regulasi yang menjadi landasan penguatan Kurikulum Berbasis Cinta (KBC) di madrasah adalah...', opts: ['KMA No. 512/2026', 'UU No. 20/2003 saja', 'PP No. 19/2005', 'Permendagri No. 10/2020'], ans: 0 },
+      { q: 'Tiga prinsip utama Pembelajaran Mendalam (Deep Learning) meliputi...', opts: ['Cepat, Tepat, Padat', 'Mindful, Meaningful, Joyful', 'Hafalan, Ujian, Ranking', 'Teori, Tugas, Nilai'], ans: 1 },
+      { q: 'Model Kompetensi Kepala Madrasah pada Perdirjen GTK 7327/2023 mencakup 3 domain, yaitu...', opts: ['Teknis, Finansial, Hukum', 'Kepribadian, Sosial, Profesional', 'Akademik, Fisik, Digital', 'Spiritual, Politik, Bisnis'], ans: 1 },
+      { q: 'Analisis perencanaan madrasah yang berfokus pada Strengths, Opportunities, Aspirations, Results adalah...', opts: ['SWOT', 'SOAR', 'PESTLE', 'PDCA'], ans: 1 },
+      { q: 'Alur coaching TIRTA diawali dengan tahap...', opts: ['Tanggung Jawab', 'Tujuan', 'Rencana Aksi', 'Identifikasi'], ans: 1 },
+      { q: 'Pemetaan 7 modal utama aset madrasah mencakup modal manusia, sosial, fisik, alam, finansial, politik, dan...', opts: ['Komersial', 'Agama-Budaya', 'Digital Saja', 'Infrastruktur Luar'], ans: 1 },
+      { q: 'Tiga tahap pembudayaan nilai cinta di madrasah adalah...', opts: ['Seeing, Hearing, Saying', 'Knowing, Feeling, Acting', 'Reading, Writing, Counting', 'Planning, Doing, Leaving'], ans: 1 },
+      { q: 'Sistematika paparan praktik baik STAR-C memiliki huruf C yang berarti...', opts: ['Control', 'Continuity', 'Competition', 'Cost'], ans: 1 },
+      { q: 'Umpan balik yang diawali apresiasi, saran perbaikan, dan ditutup penguatan positif disebut...', opts: ['Direct Critique', 'Sandwich Feedback', 'Top-Down Order', 'Silent Review'], ans: 1 },
+      { q: 'Kriteria perumusan target pada Matriks RTL menggunakan prinsip...', opts: ['ACAK', 'SMART', 'BEBAS', 'STATIS'], ans: 1 }
+    ];
+
+    const LK_MAP = {
+      'LK 1.1': {
+        mp: 'Materi 1: Overview Konsep KBC (6 JP)',
+        modul: 'Modul MP 1 • KMA 512/2026 & KMA 1503/2025',
+        ihb: 'Menganalisis landasan filosofis, regulasi mutakhir, nilai dasar KBC, serta integrasinya dengan Pembelajaran Mendalam (Deep Learning).',
+        materiPokok: ['Latar Belakang & Landasan Kebijakan KBC', 'Kerangka Konseptual & Nilai Dasar KBC', 'Sinergi KBC & Pendekatan Deep Learning'],
+        subMateri: [
+          '1.1 Fenomena dehumanisasi & urgensi pendidikan nilai; 1.2 Hierarki regulasi (KMA 512/2026, KMA 1503/2025, Kepdirjen 6077/2025, PMA 17/2025).',
+          '2.1 Hakikat KBC (bukan mapel baru); 2.2 Integrasi 3 nilai utama (Islamiyah, Wathaniyyah, Insaniyyah) & 6 Nilai Dasar Cinta.',
+          '3.1 Keterkaitan 6 Nilai Cinta dengan Mindful, Meaningful, Joyful; 3.2 Peta jalur implementasi.'
+        ],
+        petunjuk: 'Cermati 3 studi kasus dehumanisasi & surface learning di bawah, petakan nilai KBC & Deep Learning pada tabel kerja, lalu jawab pertanyaan reflektif Kepala Madrasah.',
+        contoh: 'Kasus 1: Perundungan verbal saat istirahat → Nilai Insaniyyah & Personal; Mindful (jeda empati), Meaningful (dialog nilai), Joyful (ikrar kelas).',
+        customLayout: 'LK_1_1'
+      },
+      'LK 3.1': {
+        mp: 'Materi 3: Ekosistem Belajar di Madrasah (6 JP)',
+        modul: 'Modul MP 3 • World Café & RPD',
+        ihb: 'Merancang strategi pembentukan ekosistem & pembudayaan nilai KBC agar aman (safety), nyaman (well-being), ramah anak, dan peduli lingkungan.',
+        materiPokok: ['Konsep Ekosistem Belajar Penuh Cinta', 'Tahapan Pembudayaan Nilai (KMA 512/2026)', 'Pencegahan Kekerasan & Disiplin Positif'],
+        subMateri: [
+          '1.1 Karakteristik safety & well-being; 1.2 Ekosistem inklusif, religius, demokratis & ekoteologi.',
+          '2.1 Knowing, 2.2 Feeling, 2.3 Acting.',
+          '3.1 Disiplin positif menggantikan hukuman punitif; 3.2 Anti-bullying, BK & program sebaya.'
+        ],
+        petunjuk: 'Isi 3 tahap LK 3.1: (1) Catatan World Café, (2) Identifikasi 6 Aspek Ekosistem berbasis RPD & centang 2 problem dominan, (3) Rancangan Program 3 Tahap Pembudayaan Nilai.',
+        contoh: 'Problem Dominan: Iklim Keamanan & Disiplin Positif → Knowing: Sosialisasi kesepakatan kelas; Feeling: Refleksi empati; Acting: Restorative circle.',
+        customLayout: 'LK_3_1'
+      },
+      'LK 4.1': {
+        mp: 'Materi 4: Membangun Jejaring Madrasah (6 JP)',
+        modul: 'Modul MP 4 • Tri Pusat Pendidikan',
+        ihb: 'Menyusun strategi komunikasi & kemitraan strategis dengan orang tua, komite, pengawas, dan masyarakat untuk menyelaraskan KBC.',
+        materiPokok: ['Sinergi Tri Pusat Pendidikan', 'Kemitraan Aktif Orang Tua & Komite', 'Kolaborasi Eksternal & Lintas Sektor'],
+        subMateri: [
+          '1.1 Stakeholder mapping; 1.2 Penyelarasan visi madrasah–keluarga.',
+          '2.1 Komunikasi empatik; 2.2 Pelibatan pembiasaan di rumah.',
+          '3.1 Pengawas Madrasah; 3.2 KKM/MGMP, tokoh agama, Puskesmas, Dinas LH & dunia usaha.'
+        ],
+        petunjuk: 'Lengkapi Matriks Pemetaan 5 Mitra Tri Pusat Pendidikan dan susun strategi dialog empatik atas keluhan orang tua terkait disiplin positif.',
+        contoh: 'Orang Tua/Paguyuban: Kelas parenting bulanan; Puskesmas: Cek kesehatan & gizi; Dinas LH: Bank sampah madrasah.',
+        customLayout: 'LK_4_1'
+      },
+      'LK 5.1': {
+        mp: 'Materi 5 (Bagian 1): Perencanaan & Pengorganisasian (6 JP)',
+        modul: 'Modul MP 5 • SOAR 4D & Draf SK Tim KBC',
+        ihb: 'Merancang dokumen kebijakan, struktur tim penggerak, dan perencanaan program berbasis aset yang mengintegrasikan KBC & Deep Learning.',
+        materiPokok: ['Alur Implementasi 4D (Appreciative Inquiry)', 'Penguatan Kebijakan Satuan Pendidikan', 'Integrasi KBC–Deep Learning dalam KOM & RKAM'],
+        subMateri: [
+          '1.1 Discovery (7 modal aset); 1.2 Dream (visi penuh cinta).',
+          '2.1 Penyesuaian KOM & tata tertib humanis; 2.2 Draf SK Tim Implementasi KBC.',
+          '3.1 Intrakurikuler & kokurikuler; 3.2 Anggaran efektif, transparan & akuntabel.'
+        ],
+        petunjuk: 'Lengkapi (A) Analisis SOAR 4D, (B) Studi Kasus 7 Sumber Daya Madrasah, dan (C) Kerangka Draf SK Tim Implementasi KBC (4 divisi).',
+        contoh: 'S: Guru muda & komite aktif; Tim KBC: Penanggung jawab, Koordinator Kurikulum/DL, Budaya & Anti-Perundungan, Ekoteologi & Kemitraan.',
+        customLayout: 'LK_5_1'
+      },
+      'LK 6.1': {
+        mp: 'Materi 5 (Bagian 2): Pelaksanaan, Supervisi & Evaluasi (8 JP)',
+        modul: 'Modul MP 5 • Coaching Pak Ahmad & Monev',
+        ihb: 'Mempraktikkan teknik supervisi klinis humanis terhadap KBC–Deep Learning serta merancang instrumen monev dampaknya.',
+        materiPokok: ['Manajemen Pelaksanaan (Design & Destiny)', 'Supervisi Akademik & Manajerial KBC–DL', 'Pemantauan, Evaluasi & Pengukuran Dampak'],
+        subMateri: [
+          '1.1 IHT & PLC guru; 1.2 Pendampingan Modul Ajar/RPP.',
+          '2.1 Supervisi klinis suportif; 2.2 Simulasi coaching.',
+          '3.1 Indikator berbasis data; 3.2 Evaluasi proses & perubahan perilaku.'
+        ],
+        petunjuk: 'Catat hasil observasi coaching skenario Pak Ahmad (5 aspek Tampak/Belum + kalimat pemantik) dan lengkapi Matriks Monev 4 Dimensi.',
+        contoh: 'Aspek 1: Apresiasi modul ajar Pak Ahmad → "Terima kasih sudah menyiapkan tema cinta lingkungan, bagaimana perasaan Bapak setelah mengajar?"',
+        customLayout: 'LK_6_1'
+      },
+      'LK 7.1': {
+        mp: 'Materi 6: Presentasi Praktik Baik (3 JP)',
+        modul: 'Modul MP 6 • Alur STAR-C & Peer Review',
+        ihb: 'Memaparkan rancangan/inovasi praktik baik pengelolaan madrasah berbasis KBC–Deep Learning dan memberi umpan balik konstruktif.',
+        materiPokok: ['Teknik Penyajian Praktik Baik', 'Gelar Wicara & Telaah Sejawat (Peer Review)'],
+        subMateri: [
+          '1.1 Sistematika STAR-C; 1.2 Komunikasi persuasif.',
+          '2.1 Penyajian kelompok; 2.2 Apresiasi & masukan perbaikan.'
+        ],
+        petunjuk: 'Nilai 5 aspek rubrik (Skor 1–4) + catatan apresiasi/saran (Sandwich Feedback) untuk kelompok yang tampil, lalu isi inspirasi ATM.',
+        contoh: 'Aspek 2 (Integrasi KBC): Skor 4 — Sudah memadukan 3 nilai utama dengan contoh kegiatan nyata.',
+        customLayout: 'LK_7_1'
+      },
+      'LK 8.1': {
+        mp: 'Materi 7: Rencana Tindak Lanjut / RTL (2 JP)',
+        modul: 'Modul MP 7 • Matriks RTL 6 Langkah',
+        ihb: 'Menyusun RTL implementasi KBC–Deep Learning yang konkret, terukur, dan terjadwal untuk diterapkan pasca-pelatihan.',
+        materiPokok: ['Sistematika Penyusunan RTL', 'Finalisasi & Komitmen Tindak Lanjut'],
+        subMateri: [
+          '1.1 Program prioritas 1–3 bulan & 1 semester; 1.2 Penyelarasan kalender akademik.',
+          '2.1 Matriks RTL individual; 2.2 Pelaporan & pendampingan.'
+        ],
+        petunjuk: 'Lengkapi 6 baris program RTL (IHT, SK Tim KBC, Workshop PLC, Pembiasaan, Kemitraan Orang Tua, Supervisi & Monev) beserta komitmen penandatangan.',
+        contoh: 'Kegiatan 2: Terbit SK Tim KBC & revisi KOM → Output: SK & dokumen KOM; Waktu: Minggu ke-2.',
+        customLayout: 'LK_8_1'
+      }
+    };
+
+    const PROGRESS_KEYS = ['PRE_TEST', 'SA', 'LK 1.1', 'LK 3.1', 'LK 4.1', 'LK 5.1', 'LK 6.1', 'LK 7.1', 'LK 8.1', 'UPLOAD', 'POST_TEST'];
+
+    let saScores = {};
+    SA_ITEMS.forEach(i => saScores[i.id] = 3);
+    let saChartInstance = null;
+    let currentChartType = 'radar';
+    let currentSaTab = 'Kepribadian';
+
+    function getProgress() {
+      try { return JSON.parse(localStorage.getItem('kbc_progress') || '{}'); } catch (e) { return {}; }
+    }
+    function markDone(key, extra = '') {
+      const prog = getProgress();
+      prog[key] = extra || 'Selesai';
+      localStorage.setItem('kbc_progress', JSON.stringify(prog));
+      renderProgress();
+      renderJourneyCards();
+    }
+
+    let toastTimer = null;
+    function showToast(msg, type = 'success') {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastIcon').textContent = type === 'error' ? '❌' : type === 'warn' ? '⚠️' : '✅';
+      document.getElementById('toastMsg').textContent = msg;
+      document.getElementById('toastBox').className = 'rounded-2xl shadow-xl px-4 py-3 text-xs sm:text-sm font-semibold text-white flex items-center gap-2 ' +
+        (type === 'error' ? 'bg-rose-600' : type === 'warn' ? 'bg-amber-600' : 'bg-brand-800');
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.add('hidden'), 4000);
+    }
+
+    function setLoading(show) {
+      const el = document.getElementById('loadingOverlay');
+      el.classList.toggle('hidden', !show);
+      el.classList.toggle('flex', show);
+    }
+
+    async function postToGAS(payload) {
+      const url = localStorage.getItem('kbc_gas_url') || DEFAULT_GAS_URL;
+      if (!url || url.includes('GANTI_DENGAN_ID')) {
+        showToast('URL Web App GAS belum diatur! Klik tombol "API" di pojok kanan atas.', 'warn');
+        document.getElementById('settingsModal').classList.remove('hidden');
+        document.getElementById('settingsModal').classList.add('flex');
+        return null;
+      }
+      setLoading(true);
+      try {
+        const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, redirect: 'follow', body: JSON.stringify(payload) });
+        const data = await res.json();
+        setLoading(false);
+        if (data.status === 'sukses') showToast(data.pesan || 'Tersimpan!', 'success');
+        else showToast(data.pesan || 'Gagal menyimpan.', 'error');
+        return data;
+      } catch (err) {
+        setLoading(false);
+        showToast('Error jaringan: ' + err.message, 'error');
+        return null;
+      }
+    }
+
+    const idFields = ['idJenjang', 'idNama', 'idNip', 'idMadrasah', 'idKabKota'];
+    function loadIdentity() {
+      try {
+        const saved = JSON.parse(localStorage.getItem('kbc_identity') || '{}');
+        idFields.forEach(k => { if (saved[k]) document.getElementById(k).value = saved[k]; });
+      } catch (e) {}
+      updateIdentityBadge();
+    }
+    function saveIdentity() {
+      const obj = {};
+      idFields.forEach(k => obj[k] = document.getElementById(k).value.trim());
+      localStorage.setItem('kbc_identity', JSON.stringify(obj));
+      updateIdentityBadge();
+    }
+    function updateIdentityBadge() {
+      const jenjang = document.getElementById('idJenjang').value;
+      const nama = document.getElementById('idNama').value.trim();
+      const b = document.getElementById('identityStatus');
+      if (jenjang && nama) {
+        b.textContent = `Siap • ${jenjang}`;
+        b.className = 'text-xs font-semibold text-emerald-800 bg-emerald-100 border border-emerald-200 px-2.5 py-0.5 rounded-full';
+      } else {
+        b.textContent = 'Lengkapi Jenjang & Nama';
+        b.className = 'text-xs font-medium text-amber-700 bg-amber-50 border border-amber-200 px-2.5 py-0.5 rounded-full';
+      }
+    }
+    function getValidatedIdentity() {
+      const jenjang = document.getElementById('idJenjang').value;
+      const nama = document.getElementById('idNama').value.trim();
+      if (!jenjang || !nama) {
+        showToast('Lengkapi Jenjang & Nama di halaman Home terlebih dahulu.', 'warn');
+        openView('home');
+        return null;
+      }
+      return { jenjang, nama, nip: document.getElementById('idNip').value.trim(), madrasah: document.getElementById('idMadrasah').value.trim(), kabKota: document.getElementById('idKabKota').value.trim() };
+    }
+
+    // NAVIGASI VIEW
+    function openView(viewName) {
+      document.querySelectorAll('.view-panel').forEach(p => p.classList.add('hidden'));
+      const target = document.getElementById('view-' + viewName);
+      if (target) target.classList.remove('hidden');
+      if (viewName === 'mp2') switchSATab(currentSaTab);
+      if (viewName === 'rekap') renderProgress();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // RENDER KARTU LEARNING JOURNEY DI HOME
+    function renderJourneyCards() {
+      const prog = getProgress();
+      const grid = document.getElementById('journeyCardsGrid');
+      grid.innerHTML = JOURNEY_CARDS.map(card => {
+        const total = card.keys.length;
+        const done = card.keys.filter(k => Boolean(prog[k])).length;
+        const isAllDone = total > 0 && done === total;
+        return `
+          <button type="button" onclick="openView('${card.view}')"
+            class="text-left bg-white rounded-2xl border ${isAllDone ? 'border-emerald-300 bg-emerald-50/30' : 'border-slate-200 hover:border-brand-400'} p-5 shadow-xs hover:shadow-md transition flex flex-col justify-between group">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-700">${card.badge}</span>
+                ${total > 0
+                  ? `<span class="text-[11px] font-bold ${isAllDone ? 'text-emerald-700' : 'text-amber-700'}">${isAllDone ? '✅ Selesai' : `⏳ ${done}/${total}`}</span>`
+                  : `<span class="text-[11px] font-bold text-brand-700">Ringkasan</span>`
+                }
+              </div>
+              <div class="flex items-start gap-3">
+                <span class="text-2xl leading-none">${card.icon}</span>
+                <div>
+                  <h4 class="font-display font-bold text-sm sm:text-base text-slate-900 group-hover:text-brand-800 transition leading-snug">${card.title}</h4>
+                  <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">${card.desc}</p>
+                </div>
+              </div>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-brand-700">
+              <span>${isAllDone ? 'Buka & Tinjau' : 'Buka Modul'}</span>
+              <span class="group-hover:translate-x-1 transition">➔</span>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    // SUB-TAB MP 5 & MP 7
+    function switchMp5Tab(tab) {
+      document.getElementById('mp5Content').classList.toggle('hidden', tab !== 'lk51');
+      document.getElementById('mp5ExtraContent').classList.toggle('hidden', tab !== 'lk61');
+      document.getElementById('tabMp5_51').className = tab === 'lk51' ? 'px-4 py-2 rounded-xl text-xs font-bold bg-brand-800 text-white transition' : 'px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
+      document.getElementById('tabMp5_61').className = tab === 'lk61' ? 'px-4 py-2 rounded-xl text-xs font-bold bg-brand-800 text-white transition' : 'px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
+    }
+    function switchMp7Tab(tab) {
+      document.getElementById('mp7PanelRtl').classList.toggle('hidden', tab !== 'rtl');
+      document.getElementById('mp7PanelUpload').classList.toggle('hidden', tab !== 'upload');
+      document.getElementById('mp7PanelPosttest').classList.toggle('hidden', tab !== 'posttest');
+      const on = 'px-4 py-2 rounded-xl text-xs font-bold bg-brand-800 text-white transition';
+      const off = 'px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
+      document.getElementById('tabMp7_rtl').className = tab === 'rtl' ? on : off;
+      document.getElementById('tabMp7_upload').className = tab === 'upload' ? on : off;
+      document.getElementById('tabMp7_posttest').className = tab === 'posttest' ? on : off;
+    }
+
+    // SUB-TAB SELF-ASSESSMENT (PER DOMAIN)
+    function switchSATab(tabName) {
+      currentSaTab = tabName;
+      document.querySelectorAll('.sa-tab-btn').forEach(btn => {
+        const active = btn.dataset.satab === tabName;
+        if (btn.dataset.satab === 'Ringkasan') {
+          btn.className = active ? 'sa-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-amber-600 text-white transition' : 'sa-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-amber-100 text-amber-900 hover:bg-amber-200 transition';
+        } else {
+          btn.className = active ? 'sa-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-brand-800 text-white transition' : 'sa-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
+        }
+      });
+
+      const domainPanel = document.getElementById('saDomainPanel');
+      const summaryPanel = document.getElementById('saSummaryPanel');
+      if (tabName === 'Ringkasan') {
+        domainPanel.classList.add('hidden');
+        summaryPanel.classList.remove('hidden');
+        calcSAAverages();
+      } else {
+        summaryPanel.classList.add('hidden');
+        domainPanel.classList.remove('hidden');
+        const titles = { Kepribadian: 'A. Kompetensi Kepribadian (9 Sub-Indikator)', Sosial: 'B. Kompetensi Sosial (7 Sub-Indikator)', Profesional: 'C. Kompetensi Profesional (7 Sub-Indikator)' };
+        document.getElementById('saDomainTitle').textContent = titles[tabName];
+        renderSADomainItems(tabName);
+      }
+    }
+
+    function renderSADomainItems(domain) {
+      const container = document.getElementById('saIndicatorsContainer');
+      const levelActive = { 1: 'bg-rose-600 text-white border-rose-600', 2: 'bg-amber-500 text-white border-amber-500', 3: 'bg-emerald-600 text-white border-emerald-600', 4: 'bg-teal-600 text-white border-teal-600', 5: 'bg-sky-600 text-white border-sky-600' };
+      const items = SA_ITEMS.filter(i => i.domain === domain);
+      container.innerHTML = items.map(item => {
+        const val = saScores[item.id] || 3;
+        return `
+          <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70">
+            <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-3">
+              <div class="text-xs sm:text-sm leading-snug text-slate-800">${item.label}</div>
+              <div class="grid grid-cols-5 gap-1.5 shrink-0">
+                ${[1,2,3,4,5].map(s => `
+                  <button type="button" onclick="setSAScore('${item.id}', ${s})"
+                    class="px-2.5 py-2 rounded-lg border text-xs font-bold transition ${val === s ? levelActive[s] : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'}">
+                    ${s}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function setSAScore(id, score) { saScores[id] = score; renderSADomainItems(currentSaTab); }
+
+    function calcSAAverages() {
+      const avgDomain = d => {
+        const arr = SA_ITEMS.filter(i => i.domain === d).map(i => saScores[i.id] || 3);
+        return arr.reduce((a, b) => a + b, 0) / arr.length;
+      };
+      const k = avgDomain('Kepribadian'), s = avgDomain('Sosial'), p = avgDomain('Profesional');
+      const t = (k + s + p) / 3;
+      document.getElementById('avgKepribadian').textContent = k.toFixed(2);
+      document.getElementById('avgSosial').textContent = s.toFixed(2);
+      document.getElementById('avgProfesional').textContent = p.toFixed(2);
+      document.getElementById('avgTotal').textContent = t.toFixed(2);
+      document.getElementById('avgTotalPct').textContent = Math.round((t / 5) * 100) + '% Penguasaan';
+
+      const ctx = document.getElementById('saChart');
+      if (ctx) {
+        if (saChartInstance) saChartInstance.destroy();
+        saChartInstance = new Chart(ctx, {
+          type: currentChartType,
+          data: {
+            labels: ['Kepribadian', 'Sosial', 'Profesional'],
+            datasets: [{ label: 'Rata-rata', data: [k, s, p], backgroundColor: currentChartType === 'radar' ? 'rgba(5,150,105,0.2)' : ['#059669','#0d9488','#0284c7'], borderColor: '#047857', borderWidth: 2 }]
+          },
+          options: {
+            responsive: true, maintainAspectRatio: false,
+            scales: currentChartType === 'radar' ? { r: { min: 0, max: 5, ticks: { stepSize: 1 } } } : { y: { min: 0, max: 5, ticks: { stepSize: 1 } } },
+            plugins: { legend: { display: false } }
+          }
+        });
+      }
+      return { k: k.toFixed(2), s: s.toFixed(2), p: p.toFixed(2), t: t.toFixed(2) };
+    }
+
+    function switchChartType(type) {
+      currentChartType = type;
+      document.getElementById('btnChartRadar').className = type === 'radar' ? 'px-2 py-1 rounded font-semibold bg-white text-brand-800' : 'px-2 py-1 rounded font-semibold text-slate-600';
+      document.getElementById('btnChartBar').className = type === 'bar' ? 'px-2 py-1 rounded font-semibold bg-white text-brand-800' : 'px-2 py-1 rounded font-semibold text-slate-600';
+      calcSAAverages();
+    }
+
+    function renderQuiz(containerId, prefix) {
+      document.getElementById(containerId).innerHTML = QUIZ_QUESTIONS.map((item, qi) => `
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+          <div class="text-xs sm:text-sm font-bold text-slate-900 mb-2">${qi + 1}. ${item.q}</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            ${item.opts.map((opt, oi) => `
+              <label class="flex items-center gap-2 px-3 py-2 rounded-lg bg-white border border-slate-200 hover:border-brand-500 cursor-pointer text-xs">
+                <input type="radio" name="${prefix}_q${qi}" value="${oi}" class="accent-brand-700" />
+                <span>${opt}</span>
+              </label>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    async function submitQuiz(prefix, kategori, badgeId) {
+      const id = getValidatedIdentity();
+      if (!id) return;
+      let benar = 0;
+      const jawaban = {};
+      QUIZ_QUESTIONS.forEach((item, qi) => {
+        const checked = document.querySelector(`input[name="${prefix}_q${qi}"]:checked`);
+        const val = checked ? Number(checked.value) : -1;
+        jawaban['q' + (qi + 1)] = val;
+        if (val === item.ans) benar++;
+      });
+      const skorAkhir = Math.round((benar / QUIZ_QUESTIONS.length) * 100);
+      const badge = document.getElementById(badgeId);
+      badge.textContent = `Skor Anda: ${skorAkhir} (${benar}/10 benar)`;
+      badge.classList.remove('hidden');
+      const res = await postToGAS({ kategori, ...id, benar, totalSoal: QUIZ_QUESTIONS.length, skorAkhir, jawaban });
+      if (res && res.status === 'sukses') markDone(kategori, `Skor ${skorAkhir}`);
+    }
+
+    function renderLKBlock(kodeLk, targetId) {
+      const lk = LK_MAP[kodeLk];
+      const safeId = kodeLk.replace(/[^a-zA-Z0-9]/g, '');
+
+      const materiHtml = `
+        <div class="rounded-2xl bg-gradient-to-br from-brand-50 to-slate-50 border border-brand-200/80 p-4 sm:p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-brand-800">📚 Ringkasan Materi &amp; Landasan Sebelum Mengerjakan LK</span>
+            <span class="px-2.5 py-1 rounded-lg bg-white border border-brand-200 text-[11px] font-semibold text-brand-900">📥 ${lk.modul}</span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-700"><strong class="text-slate-900">Indikator Hasil Belajar:</strong> ${lk.ihb}</p>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+            <div class="bg-white rounded-xl border border-slate-200 p-3">
+              <div class="font-bold text-brand-900 mb-1">Materi Pokok</div>
+              <ul class="list-disc list-inside space-y-0.5 text-slate-700">${lk.materiPokok.map(m => `<li>${m}</li>`).join('')}</ul>
+            </div>
+            <div class="bg-white rounded-xl border border-slate-200 p-3">
+              <div class="font-bold text-brand-900 mb-1">Sub Materi Pokok</div>
+              <ul class="list-disc list-inside space-y-0.5 text-slate-700">${lk.subMateri.map(s => `<li>${s}</li>`).join('')}</ul>
+            </div>
+          </div>
+        </div>
+      `;
+
+      let formHtml = '';
+      if (kodeLk === 'LK 1.1') {
+        formHtml = `
+          <div class="space-y-4">
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs space-y-2.5 leading-relaxed">
+              <div class="font-bold text-slate-900 text-sm">B. Studi Kasus Dehumanisasi &amp; Pembelajaran Dangkal</div>
+              <p><strong>Kasus 1: Relasi Sosial &amp; Kepemimpinan Iklim Madrasah</strong> — Madrasah Al-Ikhlas memiliki prestasi akademik dan olimpiade yang sangat tinggi, sehingga Kepala Madrasah selama ini bangga dengan reputasi tersebut. Namun, di balik gemerlap piala, perundungan verbal (verbal bullying) kerap terjadi saat jam istirahat. Kepala Madrasah mendapati bahwa tim kesiswaan dan guru piket hanya mengandalkan sistem poin pelanggaran dan hukuman fisik ringan untuk meredam laporan, tanpa pernah membangun dialog empatik maupun pemulihan psikologis. Akibatnya, iklim sosial madrasah terasa dingin dan penuh tekanan. Sebagai pemimpin pembelajaran, Kepala Madrasah dihadapkan pada tantangan untuk mengubah budaya disiplin yang menghukum (punitive) menjadi budaya madrasah yang ramah, aman, dan memuliakan sesama (hablum minannas).</p>
+              <p><strong>Kasus 2: Supervisi Pembelajaran &amp; Internalisasi Nilai</strong> — Dalam laporan supervisi akademik di MTs Nurul Ilmi, Kepala Madrasah menemukan bahwa nilai ujian mata pelajaran Fikih dan Akidah Akhlak tergolong tinggi karena kuatnya metode hafalan. Namun, observasi lapangan menunjukkan kontradiksi: siswa tampak bosan dan pasif di kelas, praktik menyontek saat ujian masih marak, dan area tempat wudu selalu kotor serta penuh sampah usai jam istirahat. Guru-guru merasa tugas mereka selesai saat target materi dan hafalan tercapai. Kepala Madrasah perlu mengambil langkah strategis dalam membina para guru agar pembelajaran agama tidak berhenti pada teks hafalan, melainkan menyentuh kesadaran hati (mindful), menggembirakan (joyful), dan bermakna (meaningful) dalam perilaku sehari-hari.</p>
+              <p><strong>Kasus 3: Ekologis (Ekoteologi) &amp; Kebijakan Kebangsaan</strong> — Kepala Madrasah di sebuah MTs menghadapi dua persoalan budaya sekaligus. Pertama, halaman madrasah selalu dipenuhi sampah plastik setiap usai jam istirahat, meskipun spanduk "Kebersihan Sebagian dari Iman" terpasang besar di gerbang; warga madrasah masih menganggap kebersihan murni urusan petugas kebersihan. Kedua, Kepala Madrasah menerima laporan dari orang tua dan masyarakat terkait akun media sosial sejumlah siswa yang menyebarkan komentar bernada eksklusif dan ujaran kebencian terhadap kelompok yang berbeda. Kepala Madrasah dituntut merancang kebijakan sekolah dan program pembiasaan yang mampu menumbuhkan kesadaran merawat alam sebagai wujud cinta kepada Tuhan (ekoteologi) sekaligus membangun moderasi dan persaudaraan kebangsaan di ruang digital.</p>
+            </div>
+            <div class="overflow-x-auto rounded-xl border border-slate-200">
+              <table class="w-full text-xs border-collapse">
+                <thead class="bg-brand-900 text-white">
+                  <tr><th class="p-2 text-left">Kasus</th><th class="p-2 text-left">Akar Masalah</th><th class="p-2 text-left">Nilai &amp; Dimensi Cinta</th><th class="p-2 text-left">Deep Learning (M-M-J)</th><th class="p-2 text-left">Jalur</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200">
+                  ${[1,2,3].map(n => `
+                    <tr>
+                      <td class="p-2 font-bold">Kasus ${n}</td>
+                      <td class="p-1.5"><textarea id="${safeId}_k${n}_akar" rows="2" class="w-full rounded border border-slate-300 p-1.5"></textarea></td>
+                      <td class="p-1.5"><textarea id="${safeId}_k${n}_nilai" rows="2" class="w-full rounded border border-slate-300 p-1.5"></textarea></td>
+                      <td class="p-1.5"><textarea id="${safeId}_k${n}_dl" rows="2" placeholder="Mindful / Meaningful / Joyful" class="w-full rounded border border-slate-300 p-1.5"></textarea></td>
+                      <td class="p-1.5"><input id="${safeId}_k${n}_jalur" type="text" placeholder="Intra/Ko/Ekstra/Budaya" class="w-full rounded border border-slate-300 p-1.5" /></td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+            <div><label class="block text-xs font-bold text-slate-700 mb-1">D. Pertanyaan Reflektif Kepala Madrasah</label><textarea id="${safeId}_ref" rows="2" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm"></textarea></div>
+          </div>
+        `;
+      } else if (kodeLk === 'LK 3.1') {
+        const aspekRPD = ['Iklim Keamanan & Anti-Perundungan', 'Iklim Kebinekaan & Inklusivitas', 'Kualitas Pembelajaran & Well-being', 'Budaya Religius & Akhlak Mulia', 'Kepedulian Ekologis', 'Kepemimpinan & Disiplin Positif'];
+        formHtml = `
+          <div class="space-y-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+              <div><label class="block text-xs font-bold mb-1">Tahap 1 • World Café: Safety &amp; Well-being</label><textarea id="${safeId}_wc1" rows="2" class="w-full rounded-xl border border-slate-300 p-2 text-xs"></textarea></div>
+              <div><label class="block text-xs font-bold mb-1">Tahap 1 • Nilai Cinta Tampak</label><textarea id="${safeId}_wc2" rows="2" class="w-full rounded-xl border border-slate-300 p-2 text-xs"></textarea></div>
+              <div><label class="block text-xs font-bold mb-1">Tahap 1 • Disiplin Positif</label><textarea id="${safeId}_wc3" rows="2" class="w-full rounded-xl border border-slate-300 p-2 text-xs"></textarea></div>
+            </div>
+            <div class="overflow-x-auto rounded-xl border border-slate-200">
+              <table class="w-full text-xs border-collapse">
+                <thead class="bg-brand-900 text-white">
+                  <tr><th class="p-2 text-left">6 Aspek RPD</th><th class="p-2 text-left">Madrasah</th><th class="p-2 text-left">Orang Tua</th><th class="p-2 text-left">Masyarakat</th><th class="p-2 text-center">Dominan</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200">
+                  ${aspekRPD.map((a, i) => `
+                    <tr>
+                      <td class="p-2 font-semibold">${i+1}. ${a}</td>
+                      <td class="p-1.5"><input id="${safeId}_rpd_${i}_m" class="w-full rounded border border-slate-300 p-1.5" /></td>
+                      <td class="p-1.5"><input id="${safeId}_rpd_${i}_o" class="w-full rounded border border-slate-300 p-1.5" /></td>
+                      <td class="p-1.5"><input id="${safeId}_rpd_${i}_s" class="w-full rounded border border-slate-300 p-1.5" /></td>
+                      <td class="p-1.5 text-center"><input id="${safeId}_rpd_${i}_d" type="checkbox" class="accent-brand-700" /></td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+              <div><label class="block text-xs font-bold mb-1">Tahap 3 • Knowing (Penanaman)</label><textarea id="${safeId}_know" rows="2" class="w-full rounded-xl border border-slate-300 p-2 text-xs"></textarea></div>
+              <div><label class="block text-xs font-bold mb-1">Tahap 3 • Feeling (Penghayatan)</label><textarea id="${safeId}_feel" rows="2" class="w-full rounded-xl border border-slate-300 p-2 text-xs"></textarea></div>
+              <div><label class="block text-xs font-bold mb-1">Tahap 3 • Acting (Pembiasaan)</label><textarea id="${safeId}_act" rows="2" class="w-full rounded-xl border border-slate-300 p-2 text-xs"></textarea></div>
+            </div>
+          </div>
+        `;
+      } else if (kodeLk === 'LK 4.1') {
+        const mitra = ['1. Orang Tua / Wali & Paguyuban', '2. Komite Madrasah', '3. Pengawas & KKM/MGMP', '4. Tokoh Agama / Masyarakat', '5. Instansi Lintas Sektor'];
+        formHtml = `
+          <div class="space-y-4">
+            <div class="overflow-x-auto rounded-xl border border-slate-200">
+              <table class="w-full text-xs border-collapse">
+                <thead class="bg-brand-900 text-white"><tr><th class="p-2 text-left">Kategori Mitra</th><th class="p-2 text-left">Mitra Spesifik</th><th class="p-2 text-left">Program KBC</th><th class="p-2 text-left">Komunikasi Empatik</th><th class="p-2 text-left">Output</th></tr></thead>
+                <tbody class="divide-y divide-slate-200">
+                  ${mitra.map((m, i) => `
+                    <tr>
+                      <td class="p-2 font-semibold">${m}</td>
+                      <td class="p-1.5"><input id="${safeId}_m_${i}_a" class="w-full rounded border border-slate-300 p-1.5" /></td>
+                      <td class="p-1.5"><input id="${safeId}_m_${i}_b" class="w-full rounded border border-slate-300 p-1.5" /></td>
+                      <td class="p-1.5"><input id="${safeId}_m_${i}_c" class="w-full rounded border border-slate-300 p-1.5" /></td>
+                      <td class="p-1.5"><input id="${safeId}_m_${i}_d" class="w-full rounded border border-slate-300 p-1.5" /></td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+            <div><label class="block text-xs font-bold mb-1">C. Strategi Dialog Empatik Keluhan Orang Tua (Disiplin Positif)</label><textarea id="${safeId}_dialog" rows="3" class="w-full rounded-xl border border-slate-300 bg-slate-50 p-2.5 text-sm"></textarea></div>
+          </div>
+        `;
+      } else if (kodeLk === 'LK 5.1') {
+        const sumber = ['Tenaga Pendidik (Guru)', 'Kurikulum (KOM & Perangkat)', 'Peserta Didik', 'Tenaga Kependidikan', 'Sarpras & Lingkungan', 'Komite & Orang Tua', 'Anggaran (RKAM) & Mitra'];
+        const divisi = ['Penanggung Jawab & Ketua Tim', 'Koordinator Kurikulum & Deep Learning', 'Koordinator Budaya & Anti-Perundungan', 'Koordinator Ekoteologi & Kemitraan'];
+        formHtml = `
+          <div class="space-y-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <div><label class="block text-xs font-bold mb-1">A. SOAR (Discovery &amp; Dream)</label><textarea id="${safeId}_soar" rows="2" class="w-full rounded-xl border border-slate-300 p-2 text-xs"></textarea></div>
+              <div><label class="block text-xs font-bold mb-1">A. Program Unggulan &amp; Kebijakan</label><textarea id="${safeId}_prog" rows="2" class="w-full rounded-xl border border-slate-300 p-2 text-xs"></textarea></div>
+            </div>
+            <div class="overflow-x-auto rounded-xl border border-slate-200">
+              <table class="w-full text-xs border-collapse">
+                <thead class="bg-brand-900 text-white"><tr><th class="p-2 text-left">7 Sumber Daya</th><th class="p-2 text-left">Masalah</th><th class="p-2 text-left">Solusi KBC–Deep Learning</th></tr></thead>
+                <tbody class="divide-y divide-slate-200">
+                  ${sumber.map((s, i) => `
+                    <tr><td class="p-2 font-semibold">${i+1}. ${s}</td><td class="p-1.5"><input id="${safeId}_sd_${i}_m" class="w-full rounded border border-slate-300 p-1.5" /></td><td class="p-1.5"><input id="${safeId}_sd_${i}_s" class="w-full rounded border border-slate-300 p-1.5" /></td></tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+            <div class="overflow-x-auto rounded-xl border border-slate-200">
+              <table class="w-full text-xs border-collapse">
+                <thead class="bg-slate-800 text-white"><tr><th class="p-2 text-left">C. Draf SK Tim KBC</th><th class="p-2 text-left">Personil</th><th class="p-2 text-left">Uraian Tugas</th></tr></thead>
+                <tbody class="divide-y divide-slate-200">
+                  ${divisi.map((d, i) => `
+                    <tr><td class="p-2 font-semibold">${d}</td><td class="p-1.5"><input id="${safeId}_sk_${i}_p" class="w-full rounded border border-slate-300 p-1.5" /></td><td class="p-1.5"><input id="${safeId}_sk_${i}_t" class="w-full rounded border border-slate-300 p-1.5" /></td></tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      } else if (kodeLk === 'LK 6.1') {
+        const aspekCoach = ['Kehangatan & apresiasi awal', 'Refleksi mandiri guru', 'Integrasi nilai KBC', 'Ide Deep Learning (M-M-J)', 'Kesepakatan RTL di PLC'];
+        const dimMonev = ['Kualitas Pembelajaran (Guru & Siswa)', 'Iklim Keamanan & Disiplin Positif', 'Pembiasaan Nilai & Ekoteologi', 'Keterlibatan Orang Tua & Komite'];
+        formHtml = `
+          <div class="space-y-4">
+            <div class="overflow-x-auto rounded-xl border border-slate-200">
+              <table class="w-full text-xs border-collapse">
+                <thead class="bg-brand-900 text-white"><tr><th class="p-2 text-left">A. Aspek Coaching (Pak Ahmad)</th><th class="p-2 text-center">Tampak</th><th class="p-2 text-left">Kalimat / Pertanyaan Pemantik</th></tr></thead>
+                <tbody class="divide-y divide-slate-200">
+                  ${aspekCoach.map((a, i) => `
+                    <tr><td class="p-2 font-semibold">${i+1}. ${a}</td><td class="p-1.5 text-center"><input id="${safeId}_c_${i}_ok" type="checkbox" class="accent-brand-700" /></td><td class="p-1.5"><input id="${safeId}_c_${i}_note" class="w-full rounded border border-slate-300 p-1.5" /></td></tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+            <div class="overflow-x-auto rounded-xl border border-slate-200">
+              <table class="w-full text-xs border-collapse">
+                <thead class="bg-slate-800 text-white"><tr><th class="p-2 text-left">B. Sasaran Monev</th><th class="p-2 text-left">Indikator Perilaku</th><th class="p-2 text-left">Instrumen</th><th class="p-2 text-left">Jadwal &amp; PJ</th></tr></thead>
+                <tbody class="divide-y divide-slate-200">
+                  ${dimMonev.map((d, i) => `
+                    <tr><td class="p-2 font-semibold">${i+1}. ${d}</td><td class="p-1.5"><input id="${safeId}_m_${i}_ind" class="w-full rounded border border-slate-300 p-1.5" /></td><td class="p-1.5"><input id="${safeId}_m_${i}_ins" class="w-full rounded border border-slate-300 p-1.5" /></td><td class="p-1.5"><input id="${safeId}_m_${i}_pj" class="w-full rounded border border-slate-300 p-1.5" /></td></tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      } else if (kodeLk === 'LK 7.1') {
+        const aspekPeer = ['Ketajaman Analisis Situasi & Aset', 'Kedalaman Integrasi Nilai KBC', 'Kejelasan Deep Learning', 'Kelayakan Kebijakan & Kemitraan', 'Kualitas Penyajian & Komunikasi'];
+        formHtml = `
+          <div class="space-y-4">
+            <div class="overflow-x-auto rounded-xl border border-slate-200">
+              <table class="w-full text-xs border-collapse">
+                <thead class="bg-brand-900 text-white"><tr><th class="p-2 text-left">Aspek Telaah</th><th class="p-2 text-center w-24">Skor (1–4)</th><th class="p-2 text-left">Apresiasi &amp; Masukan (Sandwich)</th></tr></thead>
+                <tbody class="divide-y divide-slate-200">
+                  ${aspekPeer.map((a, i) => `
+                    <tr>
+                      <td class="p-2 font-semibold">${a}</td>
+                      <td class="p-1.5"><select id="${safeId}_p_${i}_s" class="w-full rounded border border-slate-300 p-1.5"><option>1</option><option>2</option><option selected>3</option><option>4</option></select></td>
+                      <td class="p-1.5"><input id="${safeId}_p_${i}_n" class="w-full rounded border border-slate-300 p-1.5" /></td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+            <div><label class="block text-xs font-bold mb-1">C. Inspirasi ATM untuk Madrasah Saya</label><textarea id="${safeId}_atm" rows="2" class="w-full rounded-xl border border-slate-300 bg-slate-50 p-2.5 text-sm"></textarea></div>
+          </div>
+        `;
+      } else if (kodeLk === 'LK 8.1') {
+        const giat = ['Diseminasi / IHT KBC & Deep Learning', 'Penerbitan SK Tim KBC & Penyelarasan KOM', 'Workshop Perangkat Ajar di PLC', 'Program Pembiasaan (Anti-Bullying / Ekoteologi)', 'Forum Komunikasi Orang Tua & Komite', 'Supervisi Klinis & Monev Dampak'];
+        formHtml = `
+          <div class="overflow-x-auto rounded-xl border border-slate-200">
+            <table class="w-full text-xs border-collapse">
+              <thead class="bg-brand-900 text-white"><tr><th class="p-2 text-left">Kegiatan RTL</th><th class="p-2 text-left">Tujuan &amp; Nilai</th><th class="p-2 text-left">Output</th><th class="p-2 text-left">PJ &amp; Sumber</th><th class="p-2 text-left">Waktu</th></tr></thead>
+              <tbody class="divide-y divide-slate-200">
+                ${giat.map((g, i) => `
+                  <tr>
+                    <td class="p-2 font-semibold">${i+1}. ${g}</td>
+                    <td class="p-1.5"><input id="${safeId}_rtl_${i}_t" class="w-full rounded border border-slate-300 p-1.5" /></td>
+                    <td class="p-1.5"><input id="${safeId}_rtl_${i}_o" class="w-full rounded border border-slate-300 p-1.5" /></td>
+                    <td class="p-1.5"><input id="${safeId}_rtl_${i}_p" class="w-full rounded border border-slate-300 p-1.5" /></td>
+                    <td class="p-1.5"><input id="${safeId}_rtl_${i}_w" class="w-full rounded border border-slate-300 p-1.5" /></td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
+
+      document.getElementById(targetId).innerHTML = `
+        <div class="bg-white rounded-2xl shadow-xs border border-slate-200 p-5 sm:p-6 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+            <div>
+              <span class="text-xs font-bold text-brand-700 uppercase tracking-wider">${lk.mp}</span>
+              <h3 class="font-display text-base sm:text-lg font-bold text-slate-900 mt-0.5">${kodeLk} — Lembar Kerja Peserta</h3>
+            </div>
+            <button type="button" onclick="fillLKSimulation('${kodeLk}', '${safeId}')" class="px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 text-xs font-bold transition">
+              ✨ Isi Contoh LK
+            </button>
+          </div>
+          ${materiHtml}
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-3 text-xs sm:text-sm">
+            <div class="p-3.5 rounded-xl bg-sky-50 border border-sky-200 text-sky-950"><strong>📌 Petunjuk:</strong> ${lk.petunjuk}</div>
+            <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-950"><strong>💡 Contoh:</strong> ${lk.contoh}</div>
+          </div>
+          ${formHtml}
+          <div class="flex justify-end">
+            <button type="button" onclick="submitLK('${kodeLk}', '${safeId}')" class="px-5 py-2.5 rounded-xl bg-brand-800 hover:bg-brand-900 text-white text-xs sm:text-sm font-bold shadow transition">
+              💾 Kirim ${kodeLk} ke Google Sheets
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function collectLKPayload(kodeLk, safeId) {
+      const val = id => {
+        const el = document.getElementById(id);
+        if (!el) return '';
+        return el.type === 'checkbox' ? (el.checked ? '✓' : '') : el.value.trim();
+      };
+      if (kodeLk === 'LK 1.1') {
+        const rows = [1,2,3].map(n => `Kasus ${n}: Akar=${val(`${safeId}_k${n}_akar`)} | Nilai=${val(`${safeId}_k${n}_nilai`)} | DL=${val(`${safeId}_k${n}_dl`)} | Jalur=${val(`${safeId}_k${n}_jalur`)}`).join('\n');
+        return { jawaban1: rows, jawaban2: `Refleksi Kamad: ${val(`${safeId}_ref`)}`, jawaban3: 'Format Matriks LK 1.1' };
+      }
+      if (kodeLk === 'LK 3.1') {
+        const wc = `WC1=${val(`${safeId}_wc1`)} | WC2=${val(`${safeId}_wc2`)} | WC3=${val(`${safeId}_wc3`)}`;
+        const rpd = [0,1,2,3,4,5].map(i => `Aspek ${i+1}: M=${val(`${safeId}_rpd_${i}_m`)}, O=${val(`${safeId}_rpd_${i}_o`)}, S=${val(`${safeId}_rpd_${i}_s`)}, Dom=${val(`${safeId}_rpd_${i}_d`)}`).join('\n');
+        const tah = `Knowing=${val(`${safeId}_know`)} | Feeling=${val(`${safeId}_feel`)} | Acting=${val(`${safeId}_act`)}`;
+        return { jawaban1: wc, jawaban2: rpd, jawaban3: tah };
+      }
+      if (kodeLk === 'LK 4.1') {
+        const m = [0,1,2,3,4].map(i => `Mitra ${i+1}: ${val(`${safeId}_m_${i}_a`)} | ${val(`${safeId}_m_${i}_b`)} | ${val(`${safeId}_m_${i}_c`)} | ${val(`${safeId}_m_${i}_d`)}`).join('\n');
+        return { jawaban1: m, jawaban2: val(`${safeId}_dialog`), jawaban3: 'Format Matriks LK 4.1' };
+      }
+      if (kodeLk === 'LK 5.1') {
+        const soar = `SOAR=${val(`${safeId}_soar`)} | Prog=${val(`${safeId}_prog`)}`;
+        const sd = [0,1,2,3,4,5,6].map(i => `SD ${i+1}: M=${val(`${safeId}_sd_${i}_m`)} | S=${val(`${safeId}_sd_${i}_s`)}`).join('\n');
+        const sk = [0,1,2,3].map(i => `SK ${i+1}: ${val(`${safeId}_sk_${i}_p`)} | ${val(`${safeId}_sk_${i}_t`)}`).join('\n');
+        return { jawaban1: soar, jawaban2: sd, jawaban3: sk };
+      }
+      if (kodeLk === 'LK 6.1') {
+        const c = [0,1,2,3,4].map(i => `Coach ${i+1}: [${val(`${safeId}_c_${i}_ok`)}] ${val(`${safeId}_c_${i}_note`)}`).join('\n');
+        const m = [0,1,2,3].map(i => `Monev ${i+1}: ${val(`${safeId}_m_${i}_ind`)} | ${val(`${safeId}_m_${i}_ins`)} | ${val(`${safeId}_m_${i}_pj`)}`).join('\n');
+        return { jawaban1: c, jawaban2: m, jawaban3: 'Format Coaching & Monev LK 6.1' };
+      }
+      if (kodeLk === 'LK 7.1') {
+        const p = [0,1,2,3,4].map(i => `Aspek ${i+1}: Skor ${val(`${safeId}_p_${i}_s`)} — ${val(`${safeId}_p_${i}_n`)}`).join('\n');
+        return { jawaban1: p, jawaban2: `ATM: ${val(`${safeId}_atm`)}`, jawaban3: 'Format Peer Review LK 7.1' };
+      }
+      const rtl = [0,1,2,3,4,5].map(i => `RTL ${i+1}: ${val(`${safeId}_rtl_${i}_t`)} | ${val(`${safeId}_rtl_${i}_o`)} | ${val(`${safeId}_rtl_${i}_p`)} | ${val(`${safeId}_rtl_${i}_w`)}`).join('\n');
+      return { jawaban1: rtl, jawaban2: 'Matriks RTL 6 Langkah', jawaban3: 'Komitmen Kepala Madrasah' };
+    }
+
+    async function submitLK(kodeLk, safeId) {
+      const id = getValidatedIdentity();
+      if (!id) return;
+      const payloadParts = collectLKPayload(kodeLk, safeId);
+      const res = await postToGAS({ kategori: 'LEMBAR_KERJA', ...id, kodeLk, judulMp: LK_MAP[kodeLk].mp, ...payloadParts });
+      if (res && res.status === 'sukses') markDone(kodeLk);
+    }
+
+    function renderProgress() {
+      const prog = getProgress();
+      let doneCount = 0;
+      document.getElementById('progressChecklist').innerHTML = PROGRESS_KEYS.map(key => {
+        const isDone = Boolean(prog[key]);
+        if (isDone) doneCount++;
+        return `
+          <div class="p-4 rounded-xl border ${isDone ? 'bg-emerald-50 border-emerald-200' : 'bg-slate-50 border-slate-200'} flex items-center justify-between gap-2">
+            <div>
+              <div class="text-xs font-bold text-slate-900">${key}</div>
+              <div class="text-[11px] ${isDone ? 'text-emerald-700 font-semibold' : 'text-slate-500'}">${isDone ? prog[key] : 'Belum terkirim'}</div>
+            </div>
+            <span class="text-lg">${isDone ? '✅' : '⏳'}</span>
+          </div>
+        `;
+      }).join('');
+      const pct = Math.round((doneCount / PROGRESS_KEYS.length) * 100);
+      document.getElementById('topProgressCount').textContent = `${doneCount}/${PROGRESS_KEYS.length}`;
+      document.getElementById('homeProgressPct').textContent = `${pct}%`;
+      document.getElementById('homeProgressText').textContent = `${doneCount} dari ${PROGRESS_KEYS.length} tagihan`;
+      document.getElementById('homeProgressBar').style.width = `${pct}%`;
+    }
+
+    function fileToBase64(file) {
+      return new Promise((resolve, reject) => {
+        const r = new FileReader();
+        r.onload = () => resolve(r.result.split(',')[1]);
+        r.onerror = e => reject(e);
+        r.readAsDataURL(file);
+      });
+    }
+
+    function setVal(id, value) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      if (el.type === 'checkbox') el.checked = Boolean(value);
+      else el.value = value;
+    }
+
+    function fillSASimulation() {
+      const demoScores = {
+        k111: 4, k112: 4, k113: 4, k121: 3, k122: 4, k123: 3, k131: 4, k132: 4, k133: 4,
+        s211: 3, s212: 3, s221: 4, s222: 3, s223: 4, s231: 3, s232: 3,
+        p311: 3, p312: 3, p313: 2, p321: 3, p322: 3, p331: 3, p332: 3, p333: 3
+      };
+      SA_ITEMS.forEach(i => { saScores[i.id] = demoScores[i.id] || 3; });
+      setVal('saBukti', 'Rutin memimpin apel pagi bernuansa cinta kasih, dialog mingguan guru, dan pemilahan sampah organik-anorganik.');
+      setVal('saAksi1', 'Mengaktifkan PLC mingguan berbasis Rapor Pendidikan untuk bedah modul ajar KBC–Deep Learning.');
+      setVal('saAksi2', 'Menyusun forum parenting empatik per semester guna menyelaraskan disiplin positif di rumah.');
+      if (currentSaTab === 'Ringkasan') calcSAAverages();
+      else renderSADomainItems(currentSaTab);
+      showToast('Simulasi Self-Assessment (23 sub-indikator) berhasil diisi!', 'success');
+    }
+
+    function fillLKSimulation(kodeLk, safeId) {
+      if (kodeLk === 'LK 1.1') {
+        const rows = [
+          ['Hukuman punitif & minim empati', 'Insaniyyah & Cinta Personal', 'Mindful: jeda napas; Meaningful: dialog nilai; Joyful: ikrar kelas', 'Budaya Madrasah'],
+          ['Pembelajaran hafalan terlepas dari konteks', 'Intelektual & Spiritual', 'Mindful: refleksi awal; Meaningful: studi kasus nyata; Joyful: kuis tim', 'Intrakurikuler'],
+          ['Kurang kesadaran ekologis & toleransi', 'Ekologis & Wathaniyyah', 'Mindful: jalan sadar; Meaningful: proyek bank sampah; Joyful: lomba poster', 'Kokurikuler']
+        ];
+        rows.forEach((r, idx) => {
+          const n = idx + 1;
+          setVal(`${safeId}_k${n}_akar`, r[0]);
+          setVal(`${safeId}_k${n}_nilai`, r[1]);
+          setVal(`${safeId}_k${n}_dl`, r[2]);
+          setVal(`${safeId}_k${n}_jalur`, r[3]);
+        });
+        setVal(`${safeId}_ref`, 'Mewajibkan setiap modul ajar memuat pemantik nilai cinta & sesi refleksi bermakna sebelum penutup.');
+      } else if (kodeLk === 'LK 3.1') {
+        setVal(`${safeId}_wc1`, 'Ruang kelas terbuka, sapaan ramah guru, dan sudut baca yang nyaman.');
+        setVal(`${safeId}_wc2`, 'Kasih sayang, kepedulian sesama, dan tanggung jawab ekologis.');
+        setVal(`${safeId}_wc3`, 'Kesepakatan kelas partisipatif dan restorative conference.');
+        [0,1,2,3,4,5].forEach(i => {
+          setVal(`${safeId}_rpd_${i}_m`, 'Pembiasaan pagi & pendampingan wali kelas');
+          setVal(`${safeId}_rpd_${i}_o`, 'Komunikasi rutin via komite & grup kelas');
+          setVal(`${safeId}_rpd_${i}_s`, 'Sinergi kegiatan sosial & lingkungan');
+          setVal(`${safeId}_rpd_${i}_d`, i === 0 || i === 4);
+        });
+        setVal(`${safeId}_know`, 'Sosialisasi KMA 512/2026 & panduan disiplin positif.');
+        setVal(`${safeId}_feel`, 'Simpati & refleksi kisah inspiratif warga madrasah.');
+        setVal(`${safeId}_act`, 'Jurnal harian anti-perundungan & Jumat Bersih.');
+      } else if (kodeLk === 'LK 4.1') {
+        const rows = [
+          ['Paguyuban Kelas', 'Parenting empatik', 'Dialog terbuka WA & temu wali', 'Kesepakatan rumah'],
+          ['Komite Madrasah', 'Program beasiswa & sarana', 'Rapat koordinasi triwulan', 'Dukungan kebijakan'],
+          ['Pengawas & KKM', 'Supervisi klinis bersama', 'Pendampingan berkala', 'Peningkatan mutu'],
+          ['Tokoh Agama / PCM', 'Kajian nilai & akhlak', 'Silaturahmi dakwah', 'Penguatan karakter'],
+          ['Puskesmas & DLH', 'UKS & bank sampah', 'MoU kegiatan rutin', 'Sertifikat adiwiyata']
+        ];
+        rows.forEach((r, i) => {
+          setVal(`${safeId}_m_${i}_a`, r[0]); setVal(`${safeId}_m_${i}_b`, r[1]);
+          setVal(`${safeId}_m_${i}_c`, r[2]); setVal(`${safeId}_m_${i}_d`, r[3]);
+        });
+        setVal(`${safeId}_dialog`, 'Mengundang orang tua berdialog hangat, menjelaskan tujuan disiplin positif untuk kemandirian anak, dan menyepakati pola pendampingan bersama.');
+      } else if (kodeLk === 'LK 5.1') {
+        setVal(`${safeId}_soar`, 'S: Guru adaptif & komite aktif; O: Dukungan KKM & DLH; A: Madrasah cinta & berprestasi; R: 100% modul KBC–DL.');
+        setVal(`${safeId}_prog`, 'Kelas Inspirasi Cinta, Proyek Ekoteologi, dan revisi tata tertib humanis.');
+        [0,1,2,3,4,5,6].forEach(i => {
+          setVal(`${safeId}_sd_${i}_m`, 'Belum terintegrasi penuh dengan KBC');
+          setVal(`${safeId}_sd_${i}_s`, 'Pendampingan PLC & alokasi RKAM bertahap');
+        });
+        [0,1,2,3].forEach(i => {
+          setVal(`${safeId}_sk_${i}_p`, 'Kamad, Wakakur, Kesiswaan, Guru BK');
+          setVal(`${safeId}_sk_${i}_t`, 'Koordinasi, supervisi, dan pelaporan berkala');
+        });
+      } else if (kodeLk === 'LK 6.1') {
+        const notes = [
+          'Apresiasi persiapan modul ajar Pak Ahmad',
+          'Bagaimana perasaan Bapak setelah sesi diskusi kelas?',
+          'Nilai cinta mana yang paling menonjol bagi siswa?',
+          'Bagaimana cara melibatkan siswa lebih aktif di awal?',
+          'Jadwal observasi lanjutan di PLC bulan depan'
+        ];
+        notes.forEach((n, i) => { setVal(`${safeId}_c_${i}_ok`, true); setVal(`${safeId}_c_${i}_note`, n); });
+        [0,1,2,3].forEach(i => {
+          setVal(`${safeId}_m_${i}_ind`, 'Peningkatan partisipasi & perilaku santun');
+          setVal(`${safeId}_m_${i}_ins`, 'Lembar observasi & jurnal refleksi');
+          setVal(`${safeId}_m_${i}_pj`, 'Tim KBC & Bulanan');
+        });
+      } else if (kodeLk === 'LK 7.1') {
+        [0,1,2,3,4].forEach(i => { setVal(`${safeId}_p_${i}_s`, '4'); setVal(`${safeId}_p_${i}_n`, 'Sistematis, relevan, dan aplikatif.'); });
+        setVal(`${safeId}_atm`, 'Mengadopsi papan refleksi harian & sesi berbagi praktik baik antar-guru.');
+      } else if (kodeLk === 'LK 8.1') {
+        const rows = [
+          ['Sosialisasi KBC & DL', 'Menyamakan visi GTK', 'Daftar hadir & materi', 'Kamad & Wakakur', 'Minggu 1'],
+          ['SK Tim KBC & KOM', 'Legalitas & arah kebijakan', 'SK & draf KOM', 'Kamad & Komite', 'Minggu 2'],
+          ['Workshop PLC', 'Modul ajar KBC–DL', 'Perangkat ajar siap pakai', 'Tim Kurikulum', 'Bulan 1–2'],
+          ['Pembiasaan Cinta', 'Budaya aman & peduli', 'Jurnal & foto kegiatan', 'Kesiswaan & BK', 'Bulan 1–3'],
+          ['Forum Orang Tua', 'Sinergi rumah–madrasah', 'Notulen & kesepakatan', 'Kamad & Komite', 'Bulan 2'],
+          ['Supervisi & Monev', 'Evaluasi dampak nyata', 'Laporan monev & RTL', 'Kamad & Pengawas', 'Bulan 3']
+        ];
+        rows.forEach((r, i) => {
+          setVal(`${safeId}_rtl_${i}_t`, r[0]); setVal(`${safeId}_rtl_${i}_o`, r[1]);
+          setVal(`${safeId}_rtl_${i}_p`, r[2]); setVal(`${safeId}_rtl_${i}_w`, r[3]);
+        });
+      }
+      showToast(`Simulasi isian ${kodeLk} berhasil diterapkan!`, 'success');
+    }
+
+    function fillAllSimulation() {
+      if (!document.getElementById('idJenjang').value) setVal('idJenjang', 'MTS');
+      if (!document.getElementById('idNama').value.trim()) setVal('idNama', 'Drs. H. Ahmad Fauzi, M.Pd.');
+      if (!document.getElementById('idNip').value.trim()) setVal('idNip', '197504122000031002');
+      if (!document.getElementById('idMadrasah').value.trim()) setVal('idMadrasah', 'MTsN 1 Maros');
+      if (!document.getElementById('idKabKota').value.trim()) setVal('idKabKota', 'Kab. Maros');
+      saveIdentity();
+      fillSASimulation();
+      Object.keys(LK_MAP).forEach(kode => fillLKSimulation(kode, kode.replace(/[^a-zA-Z0-9]/g, '')));
+      showToast('Seluruh simulasi identitas, Self-Assessment, dan LK 1.1–8.1 berhasil diisi!', 'success');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadIdentity();
+      idFields.forEach(k => document.getElementById(k).addEventListener('input', saveIdentity));
+      idFields.forEach(k => document.getElementById(k).addEventListener('change', saveIdentity));
+
+      renderJourneyCards();
+      renderQuiz('preTestContainer', 'pre');
+      renderQuiz('postTestContainer', 'post');
+      renderQuiz('postTestStandaloneContainer', 'post');
+      renderLKBlock('LK 1.1', 'mp1Content');
+      renderLKBlock('LK 3.1', 'mp3Content');
+      renderLKBlock('LK 4.1', 'mp4Content');
+      renderLKBlock('LK 5.1', 'mp5Content');
+      renderLKBlock('LK 6.1', 'mp5ExtraContent');
+      renderLKBlock('LK 7.1', 'mp6Content');
+      renderLKBlock('LK 8.1', 'mp7Content');
+      renderProgress();
+
+      // Isi opsi prioritas SA
+      const opts = SA_ITEMS.map(i => `<option value="${i.label.slice(0, 60)}">${i.label.slice(0, 60)}...</option>`).join('');
+      document.getElementById('saPrio1').innerHTML = opts;
+      document.getElementById('saPrio2').innerHTML = opts;
+      document.getElementById('saPrio2').selectedIndex = 10;
+
+      document.querySelectorAll('.sa-tab-btn').forEach(btn => btn.addEventListener('click', () => switchSATab(btn.dataset.satab)));
+      document.getElementById('btnSaNextTab').addEventListener('click', () => {
+        const order = ['Kepribadian', 'Sosial', 'Profesional', 'Ringkasan'];
+        const next = order[order.indexOf(currentSaTab) + 1];
+        if (next) switchSATab(next);
+      });
+
+      document.getElementById('btnSubmitPreTest').addEventListener('click', () => submitQuiz('pre', 'PRE_TEST', 'preTestScoreBadge'));
+      document.getElementById('btnSubmitPostTest').addEventListener('click', () => submitQuiz('post', 'POST_TEST', 'postTestScoreBadge'));
+      document.getElementById('btnSubmitPostTestStandalone').addEventListener('click', () => submitQuiz('post', 'POST_TEST', 'postTestStandaloneScoreBadge'));
+
+      document.getElementById('btnSubmitSA').addEventListener('click', async () => {
+        const id = getValidatedIdentity();
+        if (!id) return;
+        const { k, s, p, t } = calcSAAverages();
+        const res = await postToGAS({
+          kategori: 'SELF_ASSESSMENT', ...id, skor: { ...saScores },
+          rataKepribadian: k, rataSosial: s, rataProfesional: p, rataTotal: t,
+          buktiPraktik: document.getElementById('saBukti').value.trim(),
+          prioritas1: document.getElementById('saPrio1').value,
+          aksi1: document.getElementById('saAksi1').value.trim(),
+          prioritas2: document.getElementById('saPrio2').value,
+          aksi2: document.getElementById('saAksi2').value.trim()
+        });
+        if (res && res.status === 'sukses') markDone('SA', `Rata-rata ${t}`);
+      });
+
+      document.getElementById('upFile').addEventListener('change', e => {
+        const f = e.target.files[0];
+        if (!f) return;
+        if (f.size > 5 * 1024 * 1024) { showToast('Maksimal 5 MB.', 'error'); e.target.value = ''; return; }
+        document.getElementById('upFileName').textContent = `${f.name} (${(f.size / 1024 / 1024).toFixed(2)} MB)`;
+      });
+
+      document.getElementById('btnSubmitUpload').addEventListener('click', async () => {
+        const id = getValidatedIdentity();
+        if (!id) return;
+        const link = document.getElementById('upLink').value.trim();
+        const file = document.getElementById('upFile').files[0];
+        if (!link && !file) { showToast('Sertakan tautan atau file.', 'warn'); return; }
+        let filePayload = null;
+        if (file) filePayload = { name: file.name, mimeType: file.type || 'application/octet-stream', base64: await fileToBase64(file) };
+        const res = await postToGAS({ kategori: 'UPLOAD_TUGAS', ...id, jenisDokumen: document.getElementById('upJenis').value, tautanDrive: link, catatan: document.getElementById('upCatatan').value.trim(), file: filePayload });
+        if (res && res.status === 'sukses') markDone('UPLOAD');
+      });
+
+      const modal = document.getElementById('settingsModal');
+      document.getElementById('btnOpenSettings').addEventListener('click', () => { document.getElementById('gasUrlInput').value = localStorage.getItem('kbc_gas_url') || ''; modal.classList.remove('hidden'); modal.classList.add('flex'); });
+      const closeM = () => { modal.classList.add('hidden'); modal.classList.remove('flex'); };
+      document.getElementById('btnCloseSettings').addEventListener('click', closeM);
+      document.getElementById('btnCancelSettings').addEventListener('click', closeM);
+      document.getElementById('btnSaveSettings').addEventListener('click', () => {
+        const v = document.getElementById('gasUrlInput').value.trim();
+        if (v) localStorage.setItem('kbc_gas_url', v); else localStorage.removeItem('kbc_gas_url');
+        showToast('URL GAS disimpan!', 'success'); closeM();
+      });
+    });
+  </script>
+</body>
+</html>
