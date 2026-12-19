@@ -248,6 +248,41 @@
             ✨ Isi Simulasi SA
           </button>
         </div>
+
+        <!-- Panduan Teknis LK 2.1 (Collapsible) -->
+        <details class="mt-4 rounded-2xl border border-sky-200 bg-sky-50/70 p-4 text-xs text-slate-800 group no-print">
+          <summary class="cursor-pointer font-display font-bold text-sm text-sky-950 flex items-center justify-between list-none">
+            <span>📘 Panduan Teknis &amp; Contoh Pengisian LK 2.1 (Self-Assessment 23 Sub-Indikator)</span>
+            <span class="text-[11px] px-2 py-0.5 rounded-lg bg-white border border-sky-200 text-sky-800 font-semibold group-open:hidden">Buka Panduan ▾</span>
+            <span class="text-[11px] px-2 py-0.5 rounded-lg bg-white border border-sky-200 text-sky-800 font-semibold hidden group-open:inline">Tutup ▴</span>
+          </summary>
+          <div class="mt-3 pt-3 border-t border-sky-200/80 grid grid-cols-1 md:grid-cols-2 gap-3 leading-relaxed">
+            <div class="bg-white rounded-xl border border-sky-100 p-3 space-y-1.5">
+              <div class="font-bold text-brand-900">A. Tujuan Lembar Kerja</div>
+              <p>Memandu Kepala Madrasah melakukan evaluasi diri secara jujur pada 23 Sub-Indikator Kompetensi (Perdirjen GTK 7327/2023) yang diinsersi nilai KBC, serta merumuskan rencana pengembangan diri sebagai 'Nakhoda Cinta'.</p>
+              <div class="font-bold text-brand-900 pt-1">B. Elemen Pendukung &amp; Rubrik Level 1–5</div>
+              <ul class="list-disc list-inside space-y-0.5 text-slate-700">
+                <li><strong>Level 1 (Paham):</strong> Baru tahu konsep. <strong>Level 2 (Dasar):</strong> Mulai menerapkan.</li>
+                <li><strong>Level 3 (Menengah):</strong> Menganalisis &amp; menyelaraskan kebijakan.</li>
+                <li><strong>Level 4 (Mumpuni):</strong> Mengevaluasi dampak berkelanjutan.</li>
+                <li><strong>Level 5 (Ahli):</strong> Membimbing rekan sejawat/KKM dengan agensi diri.</li>
+                <li><strong>3 Domain:</strong> Kepribadian (9), Sosial (7), Profesional (7).</li>
+              </ul>
+            </div>
+            <div class="bg-white rounded-xl border border-sky-100 p-3 space-y-1.5">
+              <div class="font-bold text-brand-900">C. Langkah demi Langkah Pengisian</div>
+              <ol class="list-decimal list-inside space-y-0.5 text-slate-700">
+                <li>Baca setiap butir dari 23 Sub-Indikator, pilih skor Level (1–5) sesuai kondisi nyata Anda.</li>
+                <li>Tuliskan bukti praktik nyata (evidence) di tab Ringkasan agar penilaian objektif.</li>
+                <li>Amati skor rata-rata per domain pada grafik Radar/Batang.</li>
+                <li>Pilih 2 sub-indikator dengan skor terendah sebagai prioritas utama &amp; susun aksi 3 bulan ke depan.</li>
+              </ol>
+              <div class="p-2.5 rounded-lg bg-amber-50 border border-amber-200 text-amber-950 mt-1.5">
+                <strong>💡 Contoh:</strong> Prioritas <em>3.1.3 Pengelolaan PLC</em> (L2 → L4). Bukti saat ini: rapat guru baru bahas teknis ujian. Aksi: jadwal rutin PLC setiap Sabtu 13.00–14.30 untuk bedah modul KBC–DL.
+              </div>
+            </div>
+          </div>
+        </details>
       </div>
 
       <!-- Panel Domain SA -->
@@ -373,7 +408,6 @@
       <div class="bg-white rounded-2xl shadow-xs border border-slate-200 p-4 flex flex-wrap gap-2">
         <button type="button" onclick="switchMp7Tab('rtl')" id="tabMp7_rtl" class="px-4 py-2 rounded-xl text-xs font-bold bg-brand-800 text-white transition">1. LK 8.1 (Matriks RTL)</button>
         <button type="button" onclick="switchMp7Tab('upload')" id="tabMp7_upload" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">2. Unggah Tugas Akhir</button>
-        <button type="button" onclick="switchMp7Tab('posttest')" id="tabMp7_posttest" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">3. Post-Test (10 Soal)</button>
       </div>
 
       <div id="mp7PanelRtl"><div id="mp7Content"></div></div>
@@ -405,22 +439,6 @@
         <div class="mt-4 flex justify-end">
           <button id="btnSubmitUpload" type="button" class="px-6 py-3 rounded-xl bg-brand-800 hover:bg-brand-900 text-white text-sm font-bold shadow-md transition">
             ☁️ Kirim Tugas &amp; Bukti Karya
-          </button>
-        </div>
-      </div>
-
-      <div id="mp7PanelPosttest" class="hidden bg-white rounded-2xl shadow-xs border border-slate-200 p-5 sm:p-6">
-        <div class="flex items-center justify-between pb-3 border-b border-slate-100">
-          <div>
-            <span class="text-xs font-bold text-sky-700 bg-sky-50 border border-sky-200 px-2.5 py-0.5 rounded-full">Evaluasi Akhir</span>
-            <h3 class="font-display text-base sm:text-lg font-bold text-slate-900 mt-1.5">Post-Test (10 Soal Pilihan Ganda)</h3>
-          </div>
-          <span id="postTestScoreBadge" class="hidden px-3 py-1 rounded-xl bg-emerald-100 text-emerald-900 text-xs font-bold"></span>
-        </div>
-        <div id="postTestContainer" class="mt-4 space-y-4"></div>
-        <div class="mt-6 flex justify-end">
-          <button id="btnSubmitPostTest" type="button" class="px-6 py-3 rounded-xl bg-brand-800 hover:bg-brand-900 text-white text-sm font-bold shadow-md transition">
-            🏁 Kirim Jawaban Post-Test
           </button>
         </div>
       </div>
@@ -568,6 +586,22 @@
           '2.1 Hakikat KBC (bukan mapel baru); 2.2 Integrasi 3 nilai utama (Islamiyah, Wathaniyyah, Insaniyyah) & 6 Nilai Dasar Cinta.',
           '3.1 Keterkaitan 6 Nilai Cinta dengan Mindful, Meaningful, Joyful; 3.2 Peta jalur implementasi.'
         ],
+        panduan: {
+          tujuan: 'Melatih Kepala Madrasah membedah persoalan nyata di satuan pendidikan menggunakan kacamata 3 Nilai Utama dan 6 Dimensi Cinta (KMA 512/2026), lalu merancang solusi pembelajarannya melalui pendekatan Deep Learning (Mindful, Meaningful, Joyful).',
+          elemen: [
+            'Tiga Nilai Utama KMA 512/2026: Islamiyah (keimanan & keteladanan), Wathaniyyah (kebinekaan & cinta tanah air), Insaniyyah (kemanusiaan & kasih sayang).',
+            'Enam Dimensi Cinta: (1) Spiritual, (2) Personal, (3) Sosial, (4) Ekologis/Ekoteologi, (5) Kebangsaan, (6) Intelektual.',
+            'Tiga Prinsip Deep Learning: Mindful (berkesadaran penuh), Meaningful (bermakna & kontekstual), Joyful (menggembirakan & aman psikis).'
+          ],
+          langkah: [
+            'Cermati 3 studi kasus pada LK 1.1 (Kasus 1: Perundungan verbal; Kasus 2: Pembelajaran hafalan kering makna; Kasus 3: Sampah plastik & ujaran kebencian).',
+            'Pada kolom Akar Masalah, tuliskan penyebab mendasar dari sisi budaya/pedagogi (bukan sekadar menyalahkan siswa).',
+            'Pada kolom Nilai & Dimensi Cinta, pilih minimal 2 dimensi yang paling relevan untuk menyembuhkan masalah.',
+            'Pada kolom Deep Learning, rumuskan aktivitas belajar yang memenuhi unsur Mindful, Meaningful, dan Joyful.',
+            'Tentukan jalur implementasinya (Intrakurikuler, Kokurikuler/Proyek, Ekstrakurikuler, atau Budaya Madrasah).'
+          ],
+          contohDetail: 'Kasus 2 (Pembelajaran Agama Tekstual): Akar Masalah = guru mengejar target hafalan fikih, mengabaikan afektif/empati. Nilai = Islamiyah & Insaniyyah (Cinta Spiritual & Sosial). Deep Learning = Mindful (refleksi makna empati), Meaningful (proyek Sedekah Senyum & Berbagi Bekal), Joyful (permainan peran kisah teladan Nabi). Jalur = Intrakurikuler Akidah Akhlak/Fiqih + Pembiasaan pagi.'
+        },
         petunjuk: 'Cermati 3 studi kasus dehumanisasi & surface learning di bawah, petakan nilai KBC & Deep Learning pada tabel kerja, lalu jawab pertanyaan reflektif Kepala Madrasah.',
         contoh: 'Kasus 1: Perundungan verbal saat istirahat → Nilai Insaniyyah & Personal; Mindful (jeda empati), Meaningful (dialog nilai), Joyful (ikrar kelas).',
         customLayout: 'LK_1_1'
@@ -582,6 +616,20 @@
           '2.1 Knowing, 2.2 Feeling, 2.3 Acting.',
           '3.1 Disiplin positif menggantikan hukuman punitif; 3.2 Anti-bullying, BK & program sebaya.'
         ],
+        panduan: {
+          tujuan: 'Memadukan pengamatan video (World Café & Gallery Walk) dengan analisis data Rapor Pendidikan (RPD) madrasah untuk merancang program pembudayaan nilai KBC dan disiplin positif.',
+          elemen: [
+            'Lima Pilar Safety & Well-Being: Motivasi internal, rasa memiliki, hubungan positif, kemandirian, dan merasa kompeten.',
+            'Tiga Tahap Pembudayaan Nilai (KMA 512/2026): (a) Penanaman (Knowing the good), (b) Penghayatan (Feeling the good), (c) Pembiasaan & Disiplin Positif (Acting the good).',
+            'Dokumen Wajib: Data Rapor Pendidikan (RPD) madrasah, khususnya indikator Iklim Keamanan, Iklim Kebinekaan, dan Karakter.'
+          ],
+          langkah: [
+            'Tahap 1 (Video & Gallery Walk): Catat praktik baik interaksi guru-murid dari video, tempel di plano, lalu keliling kelompok lain (maks. 5 menit/pos).',
+            'Tahap 2 (Pemetaan 6 Aspek RPD): Identifikasi 6 aspek ekosistem (Keamanan, Inklusivitas, Religiusitas, Demokratis, Ekologis, Kepemimpinan) & peran Madrasah, Orang Tua, Masyarakat. Tandai 2 problem dominan.',
+            'Tahap 3 & 4 (Program 3 Tahap): Susun solusi program untuk 2 problem dominan menggunakan alur Knowing, Feeling, dan Acting (termasuk Segitiga Restitusi).'
+          ],
+          contohDetail: 'Problem Dominan RPD (Iklim Keamanan/Perundungan Verbal): Madrasah hapus hukuman fisik; Ortu komitmen pola asuh tanpa kekerasan; Komite dukung posko ramah anak. Knowing = Keyakinan Kelas; Feeling = Lingkaran Hati Jumat pagi; Acting = Duta Sahabat Sebaya & Segitiga Restitusi.'
+        },
         petunjuk: 'Isi 3 tahap LK 3.1: (1) Catatan World Café, (2) Identifikasi 6 Aspek Ekosistem berbasis RPD & centang 2 problem dominan, (3) Rancangan Program 3 Tahap Pembudayaan Nilai.',
         contoh: 'Problem Dominan: Iklim Keamanan & Disiplin Positif → Knowing: Sosialisasi kesepakatan kelas; Feeling: Refleksi empati; Acting: Restorative circle.',
         customLayout: 'LK_3_1'
@@ -596,6 +644,18 @@
           '2.1 Komunikasi empatik; 2.2 Pelibatan pembiasaan di rumah.',
           '3.1 Pengawas Madrasah; 3.2 KKM/MGMP, tokoh agama, Puskesmas, Dinas LH & dunia usaha.'
         ],
+        panduan: {
+          tujuan: 'Membantu Kepala Madrasah memetakan lima lingkaran mitra strategis serta melatih keterampilan komunikasi empatik untuk menyelaraskan visi pembudayaan nilai cinta antara madrasah, keluarga, dan masyarakat.',
+          elemen: [
+            'Lima Lingkaran Mitra: (1) Orang Tua/Paguyuban Kelas, (2) Komite Madrasah, (3) Pengawas & KKM/MGMP, (4) Tokoh Agama/Pesantren, (5) Instansi Lintas Sektor (Puskesmas, Dinas LH, BNN, Dunia Usaha).',
+            'Tiga Langkah Komunikasi Empatik: (1) Mendengar aktif tanpa memotong, (2) Memvalidasi perasaan lawan bicara, (3) Mengajak bermitra mencari solusi demi kebaikan anak.'
+          ],
+          langkah: [
+            'Bagian B (Matriks Jejaring): Isi mitra spesifik, program kolaborasi KBC, strategi komunikasi empatik, dan output kemitraan untuk 5 kategori mitra.',
+            'Bagian C (Dialog Empatik): Simulasikan dialog dengan wali murid yang memprotes penghapusan hukuman fisik. Tuliskan kalimat kunci validasi perasaan & kesepakatan bersama.'
+          ],
+          contohDetail: 'Ortu/Paguyuban: Kartu Jurnal Bakti & Forum "Ngopi Penuh Cinta". Dinas LH/Bank Sampah: MoU Madrasah Ekoteologi. Kalimat Validasi: "Terima kasih Bapak/Ibu sudah sangat peduli pada kedisiplinan ananda. Kita melatihnya lewat tanggung jawab sadar tanpa melukai harga diri anak."'
+        },
         petunjuk: 'Lengkapi Matriks Pemetaan 5 Mitra Tri Pusat Pendidikan dan susun strategi dialog empatik atas keluhan orang tua terkait disiplin positif.',
         contoh: 'Orang Tua/Paguyuban: Kelas parenting bulanan; Puskesmas: Cek kesehatan & gizi; Dinas LH: Bank sampah madrasah.',
         customLayout: 'LK_4_1'
@@ -610,6 +670,20 @@
           '2.1 Penyesuaian KOM & tata tertib humanis; 2.2 Draf SK Tim Implementasi KBC.',
           '3.1 Intrakurikuler & kokurikuler; 3.2 Anggaran efektif, transparan & akuntabel.'
         ],
+        panduan: {
+          tujuan: 'Mengoperasionalkan tahap Discovery & Dream (alur 4D) melalui Analisis SOAR berbasis 7 modal aset, memecahkan studi kasus pengelolaan 7 sumber daya, serta menyusun draf SK Tim Implementasi KBC (KMA 512/2026).',
+          elemen: [
+            'Tujuh Modal Aset Madrasah: Manusia, Sosial, Fisik, Alam/Lingkungan, Finansial, Politik, serta Agama & Budaya.',
+            'Kerangka SOAR: Strengths (Kekuatan aset internal), Opportunities (Peluang eksternal), Aspirations (Visi bersama), Results (Hasil terukur).',
+            'Kewajiban KMA 512/2026: Penerbitan SK Tim Implementasi KBC & penyelarasan KOM serta RKAM.'
+          ],
+          langkah: [
+            'Bagian A (SOAR 4D): Petakan minimal 3 aset utama (Strengths), peluang kemitraan (Opportunities), visi penuh cinta (Aspirations), dan program unggulan beserta alokasi RKAM (Results).',
+            'Bagian B (7 Sumber Daya): Rumuskan masalah & solusi KBC–DL untuk Guru, Kurikulum, Peserta Didik, Tendik, Sarpras, Komite/Ortu, dan Anggaran/Mitra.',
+            'Bagian C (Draf SK Tim KBC): Susun struktur personil dan uraian tugas pokok 4 divisi utama.'
+          ],
+          contohDetail: 'Strengths: 85% guru tersertifikasi, halaman rindang, dukungan Komite. Results: Program "Kamis Berbagi & Madrasah Hijau" didanai BOS untuk IHT & tempat sampah terpilah. Struktur SK: Ketua (Waka Kurikulum), Koord. DL (MGMP/KKG), Koord. Ekosistem (BK/Kesiswaan), Koord. Jejaring (Humas).'
+        },
         petunjuk: 'Lengkapi (A) Analisis SOAR 4D, (B) Studi Kasus 7 Sumber Daya Madrasah, dan (C) Kerangka Draf SK Tim Implementasi KBC (4 divisi).',
         contoh: 'S: Guru muda & komite aktif; Tim KBC: Penanggung jawab, Koordinator Kurikulum/DL, Budaya & Anti-Perundungan, Ekoteologi & Kemitraan.',
         customLayout: 'LK_5_1'
@@ -624,6 +698,19 @@
           '2.1 Supervisi klinis suportif; 2.2 Simulasi coaching.',
           '3.1 Indikator berbasis data; 3.2 Evaluasi proses & perubahan perilaku.'
         ],
+        panduan: {
+          tujuan: 'Melatih Kepala Madrasah mempraktikkan percakapan coaching pasca-observasi kelas menggunakan alur TIRTA serta merancang instrumen monev berbasis proses dan perubahan perilaku.',
+          elemen: [
+            'Alur Coaching TIRTA: T = Tujuan pertemuan; I = Identifikasi kondisi & kekuatan/tantangan; R = Rencana Aksi oleh guru; TA = Tanggung Jawab & komitmen waktu.',
+            'Prinsip Supervisi Klinis Berbasis Cinta: Tidak menghakimi (non-judgmental), menghargai karakteristik guru, mendorong kesadaran reflektif.',
+            'Empat Sasaran Monev: (1) Proses pembelajaran di kelas, (2) Perilaku peserta didik, (3) Iklim budaya/lingkungan, (4) Keterlibatan orang tua.'
+          ],
+          langkah: [
+            'Bagian A (Roleplay Bertiga): Coach (Kamad), Coachee (Pak Ahmad), dan Pengamat. Praktikkan dialog 15 menit dengan alur TIRTA, lalu centang 5 aspek perilaku supervisi.',
+            'Bagian B (Matriks Monev): Susun indikator perubahan perilaku nyata, instrumen (observasi walking-around, jurnal refleksi, survei suara murid), dan jadwal.'
+          ],
+          contohDetail: 'Pertanyaan TIRTA (I): "Pada bagian mana tadi murid paling antusias, dan apa yang bisa dikembangkan agar yang pasif ikut terlibat bermakna?" Indikator Monev: 0 kasus ejekan verbal/bulan; instrumen Walking-Around mingguan & survei "Perasaanku di Madrasah" bulanan.'
+        },
         petunjuk: 'Catat hasil observasi coaching skenario Pak Ahmad (5 aspek Tampak/Belum + kalimat pemantik) dan lengkapi Matriks Monev 4 Dimensi.',
         contoh: 'Aspek 1: Apresiasi modul ajar Pak Ahmad → "Terima kasih sudah menyiapkan tema cinta lingkungan, bagaimana perasaan Bapak setelah mengajar?"',
         customLayout: 'LK_6_1'
@@ -637,6 +724,20 @@
           '1.1 Sistematika STAR-C; 1.2 Komunikasi persuasif.',
           '2.1 Penyajian kelompok; 2.2 Apresiasi & masukan perbaikan.'
         ],
+        panduan: {
+          tujuan: 'Memandu peserta menyusun paparan inovasi pengelolaan madrasah dengan alur STAR-C serta memberikan umpan balik konstruktif antar-kelompok menggunakan teknik Sandwich Feedback.',
+          elemen: [
+            'Sistematika Paparan STAR-C: S = Situasi & Aset; T = Tantangan RPD; A = Aksi Nyata KBC–DL; R = Rencana Dampak & Keberlanjutan; C = Cinta (Nilai KBC yang menjiwai).',
+            'Teknik Sandwich Feedback: (1) Apresiasi kekuatan spesifik → (2) Saran penguatan membangun → (3) Dukungan/inspirasi penutup.',
+            'Prinsip ATM: Amati – Tiru – Modifikasi praktik baik kelompok lain.'
+          ],
+          langkah: [
+            'Pastikan bahan presentasi kelompok memuat kelima unsur STAR-C (durasi maks. 10 menit).',
+            'Saat kelompok lain tampil, beri skor 1–4 pada 5 aspek rubrik telaah.',
+            'Tuliskan umpan balik dengan format Sandwich Feedback dan catat minimal 1 ide adopsi (ATM) untuk madrasah Anda.'
+          ],
+          contohDetail: 'Apresiasi: Program "Pojok Curhat & Sahabat Sebaya" sangat menjawab masalah perundungan di RPD. Saran: Tambahkan pelatihan komunikasi empatik bagi guru BK/wali kelas sebelum diluncurkan. ATM: Modifikasi "Kartu Apresiasi Kebaikan" menjadi Pohon Kebaikan Digital/Mading.'
+        },
         petunjuk: 'Nilai 5 aspek rubrik (Skor 1–4) + catatan apresiasi/saran (Sandwich Feedback) untuk kelompok yang tampil, lalu isi inspirasi ATM.',
         contoh: 'Aspek 2 (Integrasi KBC): Skor 4 — Sudah memadukan 3 nilai utama dengan contoh kegiatan nyata.',
         customLayout: 'LK_7_1'
@@ -650,6 +751,19 @@
           '1.1 Program prioritas 1–3 bulan & 1 semester; 1.2 Penyelarasan kalender akademik.',
           '2.1 Matriks RTL individual; 2.2 Pelaporan & pendampingan.'
         ],
+        panduan: {
+          tujuan: 'Menghasilkan peta jalan (roadmap) aksi konkret yang terukur, realistis, dan terjadwal untuk diterapkan Kepala Madrasah dalam kurun waktu 1 hingga 6 bulan pasca-pelatihan.',
+          elemen: [
+            'Kaidah RTL SMART: Specific (jelas), Measurable (ada output/bukti fisik), Achievable (realistis), Relevant (selaras KMA 512/2026), Time-bound (ada tenggat waktu pasti).',
+            'Enam Langkah Wajib Pasca-Diklat: (1) Diseminasi/IHT, (2) SK Tim KBC, (3) Penyelarasan KOM & Modul Ajar di PLC, (4) Peluncuran ekosistem & disiplin positif, (5) Forum kemitraan ortu/komite, (6) Supervisi klinis TIRTA & monev.'
+          ],
+          langkah: [
+            'Isi keenam baris kegiatan wajib secara berurutan mulai Minggu ke-1 hingga Bulan ke-6 pasca-diklat.',
+            'Tuliskan tujuan/nilai KBC, indikator/bukti fisik (evidence), pihak terlibat & sumber daya, serta waktu pelaksanaan spesifik.',
+            'Cantumkan nama Pengawas Madrasah pembina pada lembar pengesahan sebagai mitra pendamping.'
+          ],
+          contohDetail: 'Langkah 1 (IHT): Minggu ke-2 Januari 2027, 32 guru & 6 tendik, bukti: undangan, daftar hadir, notulen & foto. Langkah 2 (SK Tim KBC): Minggu ke-3 Januari 2027, bukti: SK Tim 2027 & uraian tugas. Langkah 3 (KOM & PLC): Februari 2027, bukti: revisi Bab III KOM & 1 modul KBC–DL/guru.'
+        },
         petunjuk: 'Lengkapi 6 baris program RTL (IHT, SK Tim KBC, Workshop PLC, Pembiasaan, Kemitraan Orang Tua, Supervisi & Monev) beserta komitmen penandatangan.',
         contoh: 'Kegiatan 2: Terbit SK Tim KBC & revisi KOM → Output: SK & dokumen KOM; Waktu: Minggu ke-2.',
         customLayout: 'LK_8_1'
@@ -809,12 +923,10 @@
     function switchMp7Tab(tab) {
       document.getElementById('mp7PanelRtl').classList.toggle('hidden', tab !== 'rtl');
       document.getElementById('mp7PanelUpload').classList.toggle('hidden', tab !== 'upload');
-      document.getElementById('mp7PanelPosttest').classList.toggle('hidden', tab !== 'posttest');
       const on = 'px-4 py-2 rounded-xl text-xs font-bold bg-brand-800 text-white transition';
       const off = 'px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
       document.getElementById('tabMp7_rtl').className = tab === 'rtl' ? on : off;
       document.getElementById('tabMp7_upload').className = tab === 'upload' ? on : off;
-      document.getElementById('tabMp7_posttest').className = tab === 'posttest' ? on : off;
     }
 
     // SUB-TAB SELF-ASSESSMENT (PER DOMAIN)
@@ -1124,27 +1236,46 @@
                 <tbody class="divide-y divide-slate-200">
                   ${aspekPeer.map((a, i) => `
                     <tr>
-                      <td class="p-2 font-semibold">${a}</td>
-                      <td class="p-1.5"><select id="${safeId}_p_${i}_s" class="w-full rounded border border-slate-300 p-1.5"><option>1</option><option>2</option><option selected>3</option><option>4</option></select></td>
+                      <td class="p-2 font-semibold">${i+1}. ${a}</td>
+                      <td class="p-1.5 text-center">
+                        <select id="${safeId}_p_${i}_s" class="rounded border border-slate-300 p-1.5 text-xs">
+                          <option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4" selected>4</option>
+                        </select>
+                      </td>
                       <td class="p-1.5"><input id="${safeId}_p_${i}_n" class="w-full rounded border border-slate-300 p-1.5" /></td>
                     </tr>
                   `).join('')}
                 </tbody>
               </table>
             </div>
-            <div><label class="block text-xs font-bold mb-1">C. Inspirasi ATM untuk Madrasah Saya</label><textarea id="${safeId}_atm" rows="2" class="w-full rounded-xl border border-slate-300 bg-slate-50 p-2.5 text-sm"></textarea></div>
+            <div><label class="block text-xs font-bold mb-1">C. Inspirasi Utama yang Akan Diadopsi (ATM)</label><textarea id="${safeId}_atm" rows="2" class="w-full rounded-xl border border-slate-300 bg-slate-50 p-2 text-sm"></textarea></div>
           </div>
         `;
       } else if (kodeLk === 'LK 8.1') {
-        const giat = ['Diseminasi / IHT KBC & Deep Learning', 'Penerbitan SK Tim KBC & Penyelarasan KOM', 'Workshop Perangkat Ajar di PLC', 'Program Pembiasaan (Anti-Bullying / Ekoteologi)', 'Forum Komunikasi Orang Tua & Komite', 'Supervisi Klinis & Monev Dampak'];
+        const rtlRows = [
+          'Diseminasi / IHT Internal Konsep KBC & Deep Learning kepada GTK',
+          'Penerbitan SK Tim Implementasi KBC & Penyelarasan KOM / Tata Tertib Humanis',
+          'Workshop Penyusunan Perangkat Ajar KBC–Deep Learning di Komunitas Belajar (PLC)',
+          'Peluncuran Program Pembiasaan Ekosistem Penuh Cinta (Anti-Perundungan / Ekoteologi)',
+          'Forum Komunikasi Empatik & Sinergi Pembiasaan Karakter bersama Orang Tua / Komite',
+          'Pelaksanaan Supervisi Klinis Humanis & Monev Dampak Pembudayaan Nilai'
+        ];
         formHtml = `
           <div class="overflow-x-auto rounded-xl border border-slate-200">
             <table class="w-full text-xs border-collapse">
-              <thead class="bg-brand-900 text-white"><tr><th class="p-2 text-left">Kegiatan RTL</th><th class="p-2 text-left">Tujuan &amp; Nilai</th><th class="p-2 text-left">Output</th><th class="p-2 text-left">PJ &amp; Sumber</th><th class="p-2 text-left">Waktu</th></tr></thead>
+              <thead class="bg-brand-900 text-white">
+                <tr>
+                  <th class="p-2 text-left">Program / Tahapan Kegiatan RTL</th>
+                  <th class="p-2 text-left">Tujuan &amp; Nilai KBC</th>
+                  <th class="p-2 text-left">Indikator / Output</th>
+                  <th class="p-2 text-left">Pihak Terlibat &amp; Sumber Daya</th>
+                  <th class="p-2 text-left">Waktu</th>
+                </tr>
+              </thead>
               <tbody class="divide-y divide-slate-200">
-                ${giat.map((g, i) => `
+                ${rtlRows.map((r, i) => `
                   <tr>
-                    <td class="p-2 font-semibold">${i+1}. ${g}</td>
+                    <td class="p-2 font-semibold">${i+1}. ${r}</td>
                     <td class="p-1.5"><input id="${safeId}_rtl_${i}_t" class="w-full rounded border border-slate-300 p-1.5" /></td>
                     <td class="p-1.5"><input id="${safeId}_rtl_${i}_o" class="w-full rounded border border-slate-300 p-1.5" /></td>
                     <td class="p-1.5"><input id="${safeId}_rtl_${i}_p" class="w-full rounded border border-slate-300 p-1.5" /></td>
@@ -1156,6 +1287,38 @@
           </div>
         `;
       }
+
+      const p = lk.panduan;
+      const panduanHtml = p ? `
+        <details class="rounded-2xl border border-sky-200 bg-sky-50/70 p-4 text-xs text-slate-800 group">
+          <summary class="cursor-pointer font-display font-bold text-sm text-sky-950 flex items-center justify-between list-none">
+            <span>📘 Panduan Teknis &amp; Contoh Pengisian ${kodeLk} (Klik untuk Buka/Tutup)</span>
+            <span class="text-[11px] px-2 py-0.5 rounded-lg bg-white border border-sky-200 text-sky-800 font-semibold group-open:hidden">Buka Panduan ▾</span>
+            <span class="text-[11px] px-2 py-0.5 rounded-lg bg-white border border-sky-200 text-sky-800 font-semibold hidden group-open:inline">Tutup ▴</span>
+          </summary>
+          <div class="mt-3 pt-3 border-t border-sky-200/80 grid grid-cols-1 md:grid-cols-2 gap-3 leading-relaxed">
+            <div class="bg-white rounded-xl border border-sky-100 p-3 space-y-2">
+              <div>
+                <div class="font-bold text-brand-900">A. Tujuan Lembar Kerja</div>
+                <p class="text-slate-700 mt-0.5">${p.tujuan}</p>
+              </div>
+              <div>
+                <div class="font-bold text-brand-900">B. Elemen Pendukung &amp; Bahan Acuan</div>
+                <ul class="list-disc list-inside space-y-0.5 text-slate-700 mt-0.5">${p.elemen.map(e => `<li>${e}</li>`).join('')}</ul>
+              </div>
+            </div>
+            <div class="bg-white rounded-xl border border-sky-100 p-3 space-y-2">
+              <div>
+                <div class="font-bold text-brand-900">C. Langkah demi Langkah Pengisian</div>
+                <ol class="list-decimal list-inside space-y-0.5 text-slate-700 mt-0.5">${p.langkah.map(l => `<li>${l}</li>`).join('')}</ol>
+              </div>
+              <div class="p-2.5 rounded-lg bg-amber-50 border border-amber-200 text-amber-950">
+                <strong>💡 Contoh Pengisian Konkret:</strong> ${p.contohDetail}
+              </div>
+            </div>
+          </div>
+        </details>
+      ` : '';
 
       document.getElementById(targetId).innerHTML = `
         <div class="bg-white rounded-2xl shadow-xs border border-slate-200 p-5 sm:p-6 space-y-5">
@@ -1169,9 +1332,10 @@
             </button>
           </div>
           ${materiHtml}
+          ${panduanHtml}
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-3 text-xs sm:text-sm">
-            <div class="p-3.5 rounded-xl bg-sky-50 border border-sky-200 text-sky-950"><strong>📌 Petunjuk:</strong> ${lk.petunjuk}</div>
-            <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-950"><strong>💡 Contoh:</strong> ${lk.contoh}</div>
+            <div class="p-3.5 rounded-xl bg-sky-50 border border-sky-200 text-sky-950"><strong>📌 Petunjuk Singkat:</strong> ${lk.petunjuk}</div>
+            <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-950"><strong>💡 Inti Contoh:</strong> ${lk.contoh}</div>
           </div>
           ${formHtml}
           <div class="flex justify-end">
@@ -1190,36 +1354,170 @@
         return el.type === 'checkbox' ? (el.checked ? '✓' : '') : el.value.trim();
       };
       if (kodeLk === 'LK 1.1') {
-        const rows = [1,2,3].map(n => `Kasus ${n}: Akar=${val(`${safeId}_k${n}_akar`)} | Nilai=${val(`${safeId}_k${n}_nilai`)} | DL=${val(`${safeId}_k${n}_dl`)} | Jalur=${val(`${safeId}_k${n}_jalur`)}`).join('\n');
-        return { jawaban1: rows, jawaban2: `Refleksi Kamad: ${val(`${safeId}_ref`)}`, jawaban3: 'Format Matriks LK 1.1' };
+        const structured = {
+          kasus: [1, 2, 3].map(n => ({
+            no: 'Kasus ' + n,
+            akar: val(`${safeId}_k${n}_akar`),
+            nilai: val(`${safeId}_k${n}_nilai`),
+            dl: val(`${safeId}_k${n}_dl`),
+            jalur: val(`${safeId}_k${n}_jalur`)
+          })),
+          refleksi: val(`${safeId}_ref`)
+        };
+        const rows = structured.kasus.map(r => `${r.no}: Akar=${r.akar} | Nilai=${r.nilai} | DL=${r.dl} | Jalur=${r.jalur}`).join('\n');
+        return { jawaban1: rows, jawaban2: `Refleksi Kamad: ${structured.refleksi}`, jawaban3: 'Format Matriks LK 1.1', structured };
       }
       if (kodeLk === 'LK 3.1') {
-        const wc = `WC1=${val(`${safeId}_wc1`)} | WC2=${val(`${safeId}_wc2`)} | WC3=${val(`${safeId}_wc3`)}`;
-        const rpd = [0,1,2,3,4,5].map(i => `Aspek ${i+1}: M=${val(`${safeId}_rpd_${i}_m`)}, O=${val(`${safeId}_rpd_${i}_o`)}, S=${val(`${safeId}_rpd_${i}_s`)}, Dom=${val(`${safeId}_rpd_${i}_d`)}`).join('\n');
-        const tah = `Knowing=${val(`${safeId}_know`)} | Feeling=${val(`${safeId}_feel`)} | Acting=${val(`${safeId}_act`)}`;
-        return { jawaban1: wc, jawaban2: rpd, jawaban3: tah };
+        const aspekLabels = [
+          '1. Iklim Keamanan & Anti-Perundungan (Safety)',
+          '2. Iklim Kebinekaan & Inklusivitas',
+          '3. Kualitas Pembelajaran & Kesejahteraan Psikologis (Well-being)',
+          '4. Budaya Religius & Akhlak Mulia (Islamiyah & Insaniyyah)',
+          '5. Kepedulian Ekologis & Madrasah Ramah Lingkungan',
+          '6. Kepemimpinan Partisipatif & Disiplin Positif'
+        ];
+        const structured = {
+          wc1: val(`${safeId}_wc1`),
+          wc2: val(`${safeId}_wc2`),
+          wc3: val(`${safeId}_wc3`),
+          rpd: aspekLabels.map((label, i) => ({
+            aspek: label,
+            madrasah: val(`${safeId}_rpd_${i}_m`),
+            ortu: val(`${safeId}_rpd_${i}_o`),
+            masyarakat: val(`${safeId}_rpd_${i}_s`),
+            dominan: val(`${safeId}_rpd_${i}_d`)
+          })),
+          knowing: val(`${safeId}_know`),
+          feeling: val(`${safeId}_feel`),
+          acting: val(`${safeId}_act`)
+        };
+        const wc = `WC1=${structured.wc1} | WC2=${structured.wc2} | WC3=${structured.wc3}`;
+        const rpd = structured.rpd.map(r => `${r.aspek}: M=${r.madrasah}, O=${r.ortu}, S=${r.masyarakat}, Dom=${r.dominan}`).join('\n');
+        const tah = `Knowing=${structured.knowing} | Feeling=${structured.feeling} | Acting=${structured.acting}`;
+        return { jawaban1: wc, jawaban2: rpd, jawaban3: tah, structured };
       }
       if (kodeLk === 'LK 4.1') {
-        const m = [0,1,2,3,4].map(i => `Mitra ${i+1}: ${val(`${safeId}_m_${i}_a`)} | ${val(`${safeId}_m_${i}_b`)} | ${val(`${safeId}_m_${i}_c`)} | ${val(`${safeId}_m_${i}_d`)}`).join('\n');
-        return { jawaban1: m, jawaban2: val(`${safeId}_dialog`), jawaban3: 'Format Matriks LK 4.1' };
+        const mitraLabels = [
+          '1. Orang Tua / Wali Murid & Paguyuban Kelas',
+          '2. Komite Madrasah',
+          '3. Pengawas Madrasah & KKM / MGMP',
+          '4. Tokoh Agama / Masyarakat / Pesantren',
+          '5. Instansi Lintas Sektor (Dinas LH, Puskesmas, Dunia Usaha)'
+        ];
+        const structured = {
+          mitra: mitraLabels.map((label, i) => ({
+            kategori: label,
+            spesifik: val(`${safeId}_m_${i}_a`),
+            program: val(`${safeId}_m_${i}_b`),
+            komunikasi: val(`${safeId}_m_${i}_c`),
+            output: val(`${safeId}_m_${i}_d`)
+          })),
+          dialog: val(`${safeId}_dialog`)
+        };
+        const m = structured.mitra.map(r => `${r.kategori}: ${r.spesifik} | ${r.program} | ${r.komunikasi} | ${r.output}`).join('\n');
+        return { jawaban1: m, jawaban2: structured.dialog, jawaban3: 'Format Matriks LK 4.1', structured };
       }
       if (kodeLk === 'LK 5.1') {
-        const soar = `SOAR=${val(`${safeId}_soar`)} | Prog=${val(`${safeId}_prog`)}`;
-        const sd = [0,1,2,3,4,5,6].map(i => `SD ${i+1}: M=${val(`${safeId}_sd_${i}_m`)} | S=${val(`${safeId}_sd_${i}_s`)}`).join('\n');
-        const sk = [0,1,2,3].map(i => `SK ${i+1}: ${val(`${safeId}_sk_${i}_p`)} | ${val(`${safeId}_sk_${i}_t`)}`).join('\n');
-        return { jawaban1: soar, jawaban2: sd, jawaban3: sk };
+        const sumberLabels = [
+          'Tenaga Pendidik (Guru)', 'Kurikulum (KOM & Perangkat Ajar)', 'Peserta Didik',
+          'Tenaga Kependidikan', 'Sarana Prasarana & Lingkungan', 'Komite Madrasah & Orang Tua', 'Anggaran (RKAM) & Mitra Eksternal'
+        ];
+        const divisiLabels = [
+          '1. Penanggung Jawab & Ketua Tim',
+          '2. Koordinator Kurikulum & Pembelajaran Mendalam (Deep Learning)',
+          '3. Koordinator Budaya Madrasah, Ramah Anak & Anti-Perundungan',
+          '4. Koordinator Ekoteologi (Lingkungan) & Kemitraan Orang Tua'
+        ];
+        const structured = {
+          soar: val(`${safeId}_soar`),
+          prog: val(`${safeId}_prog`),
+          sumberDaya: sumberLabels.map((label, i) => ({
+            no: i + 1,
+            nama: label,
+            masalah: val(`${safeId}_sd_${i}_m`),
+            solusi: val(`${safeId}_sd_${i}_s`)
+          })),
+          skTim: divisiLabels.map((label, i) => ({
+            divisi: label,
+            personil: val(`${safeId}_sk_${i}_p`),
+            tugas: val(`${safeId}_sk_${i}_t`)
+          }))
+        };
+        const soar = `SOAR=${structured.soar} | Prog=${structured.prog}`;
+        const sd = structured.sumberDaya.map(r => `${r.no}. ${r.nama}: M=${r.masalah} | S=${r.solusi}`).join('\n');
+        const sk = structured.skTim.map(r => `${r.divisi}: ${r.personil} | ${r.tugas}`).join('\n');
+        return { jawaban1: soar, jawaban2: sd, jawaban3: sk, structured };
       }
       if (kodeLk === 'LK 6.1') {
-        const c = [0,1,2,3,4].map(i => `Coach ${i+1}: [${val(`${safeId}_c_${i}_ok`)}] ${val(`${safeId}_c_${i}_note`)}`).join('\n');
-        const m = [0,1,2,3].map(i => `Monev ${i+1}: ${val(`${safeId}_m_${i}_ind`)} | ${val(`${safeId}_m_${i}_ins`)} | ${val(`${safeId}_m_${i}_pj`)}`).join('\n');
-        return { jawaban1: c, jawaban2: m, jawaban3: 'Format Coaching & Monev LK 6.1' };
+        const coachLabels = [
+          '1. Membuka dialog dengan kehangatan, empati, dan apresiasi atas niat baik/kelebihan guru.',
+          '2. Mengajak guru merefleksikan sendiri perasaan dan pengalaman mengajarnya (tidak langsung mengkritik).',
+          '3. Menggali pemahaman guru tentang integrasi nilai KBC (penghayatan afektif siswa) di kelas.',
+          '4. Menuntun guru menemukan ide penerapan prinsip Deep Learning (Mindful, Meaningful, Joyful).',
+          '5. Menyepakati rencana tindak lanjut perbaikan pembelajaran bersama secara suportif di komunitas belajar (PLC).'
+        ];
+        const monevLabels = [
+          '1. Kualitas Pembelajaran di Kelas (Guru & Siswa)',
+          '2. Iklim Keamanan, Anti-Perundungan & Disiplin Positif',
+          '3. Pembiasaan Nilai Spiritual, Toleransi & Ekoteologi',
+          '4. Keterlibatan Orang Tua & Komite Madrasah'
+        ];
+        const structured = {
+          coaching: coachLabels.map((label, i) => ({
+            aspek: label,
+            tampak: val(`${safeId}_c_${i}_ok`),
+            catatan: val(`${safeId}_c_${i}_note`)
+          })),
+          monev: monevLabels.map((label, i) => ({
+            sasaran: label,
+            indikator: val(`${safeId}_m_${i}_ind`),
+            instrumen: val(`${safeId}_m_${i}_ins`),
+            pj: val(`${safeId}_m_${i}_pj`)
+          }))
+        };
+        const c = structured.coaching.map(r => `${r.aspek}: [${r.tampak || 'Belum'}] ${r.catatan}`).join('\n');
+        const m = structured.monev.map(r => `${r.sasaran}: ${r.indikator} | ${r.instrumen} | ${r.pj}`).join('\n');
+        return { jawaban1: c, jawaban2: m, jawaban3: 'Format Coaching & Monev LK 6.1', structured };
       }
       if (kodeLk === 'LK 7.1') {
-        const p = [0,1,2,3,4].map(i => `Aspek ${i+1}: Skor ${val(`${safeId}_p_${i}_s`)} — ${val(`${safeId}_p_${i}_n`)}`).join('\n');
-        return { jawaban1: p, jawaban2: `ATM: ${val(`${safeId}_atm`)}`, jawaban3: 'Format Peer Review LK 7.1' };
+        const peerLabels = [
+          '1. Ketajaman Analisis Situasi & Aset (SOAR & RPD)',
+          '2. Kedalaman Integrasi Nilai KBC (3 nilai utama & pembudayaan)',
+          '3. Kejelasan Pendekatan Deep Learning (Mindful, Meaningful, Joyful)',
+          '4. Kelayakan Kebijakan & Kemitraan (SK Tim, KOM/RKAM, Ortu)',
+          '5. Kualitas Penyajian & Komunikasi (STAR-C & tepat waktu)'
+        ];
+        const structured = {
+          peer: peerLabels.map((label, i) => ({
+            aspek: label,
+            skor: val(`${safeId}_p_${i}_s`),
+            catatan: val(`${safeId}_p_${i}_n`)
+          })),
+          atm: val(`${safeId}_atm`)
+        };
+        const p = structured.peer.map(r => `${r.aspek}: Skor ${r.skor} — ${r.catatan}`).join('\n');
+        return { jawaban1: p, jawaban2: `ATM: ${structured.atm}`, jawaban3: 'Format Peer Review LK 7.1', structured };
       }
-      const rtl = [0,1,2,3,4,5].map(i => `RTL ${i+1}: ${val(`${safeId}_rtl_${i}_t`)} | ${val(`${safeId}_rtl_${i}_o`)} | ${val(`${safeId}_rtl_${i}_p`)} | ${val(`${safeId}_rtl_${i}_w`)}`).join('\n');
-      return { jawaban1: rtl, jawaban2: 'Matriks RTL 6 Langkah', jawaban3: 'Komitmen Kepala Madrasah' };
+      const rtlLabels = [
+        'Diseminasi / IHT Internal Konsep KBC & Deep Learning kepada GTK',
+        'Penerbitan SK Tim Implementasi KBC & Penyelarasan KOM / Tata Tertib Humanis',
+        'Workshop Penyusunan Perangkat Ajar KBC–Deep Learning di Komunitas Belajar (PLC)',
+        'Peluncuran Program Pembiasaan Ekosistem Penuh Cinta (Anti-Perundungan / Ekoteologi)',
+        'Forum Komunikasi Empatik & Sinergi Pembiasaan Karakter bersama Orang Tua / Komite',
+        'Pelaksanaan Supervisi Klinis Humanis & Monev Dampak Pembudayaan Nilai'
+      ];
+      const structured = {
+        rtl: rtlLabels.map((program, i) => ({
+          no: i + 1,
+          program,
+          tujuan: val(`${safeId}_rtl_${i}_t`),
+          output: val(`${safeId}_rtl_${i}_o`),
+          pj: val(`${safeId}_rtl_${i}_p`),
+          waktu: val(`${safeId}_rtl_${i}_w`)
+        }))
+      };
+      const rtlText = structured.rtl.map(r => `${r.no}. ${r.program}: Tujuan=${r.tujuan} | Output=${r.output} | PJ=${r.pj} | Waktu=${r.waktu}`).join('\n');
+      return { jawaban1: rtlText, jawaban2: 'Matriks RTL 6 Langkah', jawaban3: 'Komitmen Kepala Madrasah', structured };
     }
 
     async function submitLK(kodeLk, safeId) {
@@ -1355,12 +1653,12 @@
         setVal(`${safeId}_atm`, 'Mengadopsi papan refleksi harian & sesi berbagi praktik baik antar-guru.');
       } else if (kodeLk === 'LK 8.1') {
         const rows = [
-          ['Sosialisasi KBC & DL', 'Menyamakan visi GTK', 'Daftar hadir & materi', 'Kamad & Wakakur', 'Minggu 1'],
-          ['SK Tim KBC & KOM', 'Legalitas & arah kebijakan', 'SK & draf KOM', 'Kamad & Komite', 'Minggu 2'],
-          ['Workshop PLC', 'Modul ajar KBC–DL', 'Perangkat ajar siap pakai', 'Tim Kurikulum', 'Bulan 1–2'],
-          ['Pembiasaan Cinta', 'Budaya aman & peduli', 'Jurnal & foto kegiatan', 'Kesiswaan & BK', 'Bulan 1–3'],
-          ['Forum Orang Tua', 'Sinergi rumah–madrasah', 'Notulen & kesepakatan', 'Kamad & Komite', 'Bulan 2'],
-          ['Supervisi & Monev', 'Evaluasi dampak nyata', 'Laporan monev & RTL', 'Kamad & Pengawas', 'Bulan 3']
+          ['Menyamakan visi GTK tentang KBC & Deep Learning (Cinta Intelektual)', 'Daftar hadir, notulen & materi IHT', 'Kamad & Wakakur (Dana BOS)', 'Minggu ke-1'],
+          ['Legalitas tim penggerak & arah kebijakan humanis (Insaniyyah)', 'SK Tim KBC & draf revisi KOM/Tatib', 'Kamad, Wakakur & Komite', 'Minggu ke-2'],
+          ['Guru mampu menyusun Modul Ajar Mindful, Meaningful, Joyful', 'Minimal 1 modul ajar KBC–DL per guru', 'Tim Kurikulum & Koord. PLC', 'Bulan 1–2'],
+          ['Membudayakan iklim aman, ramah anak & ekoteologi', 'Jurnal pembiasaan & dokumentasi kegiatan', 'Kesiswaan, BK & Guru Piket', 'Bulan 1–3'],
+          ['Menyelaraskan disiplin positif di madrasah & rumah', 'Notulen parenting & kesepakatan bersama', 'Kamad, Komite & Paguyuban', 'Bulan ke-2'],
+          ['Evaluasi dampak perubahan perilaku warga madrasah', 'Laporan supervisi klinis, monev & RTL lanjut', 'Kamad & Pengawas Madrasah', 'Bulan ke-3']
         ];
         rows.forEach((r, i) => {
           setVal(`${safeId}_rtl_${i}_t`, r[0]); setVal(`${safeId}_rtl_${i}_o`, r[1]);
@@ -1389,7 +1687,6 @@
 
       renderJourneyCards();
       renderQuiz('preTestContainer', 'pre');
-      renderQuiz('postTestContainer', 'post');
       renderQuiz('postTestStandaloneContainer', 'post');
       renderLKBlock('LK 1.1', 'mp1Content');
       renderLKBlock('LK 3.1', 'mp3Content');
@@ -1414,7 +1711,6 @@
       });
 
       document.getElementById('btnSubmitPreTest').addEventListener('click', () => submitQuiz('pre', 'PRE_TEST', 'preTestScoreBadge'));
-      document.getElementById('btnSubmitPostTest').addEventListener('click', () => submitQuiz('post', 'POST_TEST', 'postTestScoreBadge'));
       document.getElementById('btnSubmitPostTestStandalone').addEventListener('click', () => submitQuiz('post', 'POST_TEST', 'postTestStandaloneScoreBadge'));
 
       document.getElementById('btnSubmitSA').addEventListener('click', async () => {
