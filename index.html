@@ -98,35 +98,6 @@
             <p class="text-sm sm:text-base text-slate-600 mt-2.5 leading-relaxed">
               Ikuti alur belajar bertahap mulai dari <strong>Pre-Test</strong>, <strong>7 Materi Pelatihan</strong> terstruktur, <strong>Self-Assessment 23 Sub-Indikator</strong>, hingga <strong>Rekap Portofolio</strong> siap cetak.
             </p>
-            <div class="mt-5 flex flex-wrap gap-3">
-              <button type="button" onclick="openView('pretest')" class="px-5 py-2.5 rounded-xl bg-brand-800 hover:bg-brand-900 text-white text-sm font-bold shadow-sm transition">
-                🚀 Mulai dari Pre-Test
-              </button>
-              <button type="button" onclick="openView('posttest')" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-sm font-bold shadow-sm transition">
-                🏁 Post-Test
-              </button>
-              <button type="button" onclick="openView('rekap')" class="px-5 py-2.5 rounded-xl bg-white hover:bg-slate-50 text-brand-900 border border-slate-300 text-sm font-bold shadow-xs transition">
-                📁 Rekap Saya
-              </button>
-              <button type="button" onclick="openView('rekap'); setTimeout(() => window.print(), 250);" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 text-sm font-bold shadow-xs transition">
-                🖨️ Cetak PDF
-              </button>
-              <button type="button" onclick="fillAllSimulation()" class="px-5 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-brand-900 border border-brand-300 text-sm font-bold shadow-xs transition">
-                ✨ Isi Simulasi Semua
-              </button>
-            </div>
-          </div>
-
-          <div class="bg-slate-50 rounded-2xl border border-slate-200 p-5 shrink-0 lg:w-72">
-            <div class="text-xs font-bold text-slate-500 uppercase tracking-wider">Progres Belajar Anda</div>
-            <div class="mt-2 flex items-baseline gap-2">
-              <span id="homeProgressPct" class="font-display text-3xl font-extrabold text-brand-900">0%</span>
-              <span id="homeProgressText" class="text-xs font-semibold text-slate-500">0 dari 11 tagihan</span>
-            </div>
-            <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden mt-3">
-              <div id="homeProgressBar" class="h-full bg-brand-600 rounded-full transition-all duration-300" style="width: 0%"></div>
-            </div>
-            <p class="text-[11px] text-slate-500 mt-2.5">Data identitas &amp; progres tersimpan otomatis di perangkat Anda.</p>
           </div>
         </div>
       </section>
@@ -144,7 +115,7 @@
             Lengkapi Jenjang &amp; Nama
           </span>
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3">
           <div>
             <label for="idJenjang" class="block text-xs font-semibold text-slate-700 mb-1">Jenjang Madrasah <span class="text-rose-500">*</span></label>
             <select id="idJenjang" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm font-medium focus:bg-white focus:border-brand-600 outline-none transition">
@@ -170,6 +141,10 @@
           <div>
             <label for="idKabKota" class="block text-xs font-semibold text-slate-700 mb-1">Kabupaten / Kota</label>
             <input id="idKabKota" type="text" placeholder="Kab. Maros" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm focus:bg-white focus:border-brand-600 outline-none transition" />
+          </div>
+          <div>
+            <label for="idKodeAkses" class="block text-xs font-semibold text-amber-800 mb-1">Kode Akses Diklat <span class="text-rose-500">*</span></label>
+            <input id="idKodeAkses" type="password" placeholder="Mis. KBC2026" class="w-full rounded-xl border border-amber-300 bg-amber-50/50 px-3 py-2 text-sm font-semibold focus:bg-white focus:border-amber-500 outline-none transition" />
           </div>
         </div>
       </section>
@@ -830,7 +805,7 @@
       }
     }
 
-    const idFields = ['idJenjang', 'idNama', 'idNip', 'idMadrasah', 'idKabKota'];
+    const idFields = ['idJenjang', 'idNama', 'idNip', 'idMadrasah', 'idKabKota', 'idKodeAkses'];
     function loadIdentity() {
       try {
         const saved = JSON.parse(localStorage.getItem('kbc_identity') || '{}');
@@ -859,12 +834,19 @@
     function getValidatedIdentity() {
       const jenjang = document.getElementById('idJenjang').value;
       const nama = document.getElementById('idNama').value.trim();
+      const kodeAkses = document.getElementById('idKodeAkses').value.trim();
       if (!jenjang || !nama) {
         showToast('Lengkapi Jenjang & Nama di halaman Home terlebih dahulu.', 'warn');
         openView('home');
         return null;
       }
-      return { jenjang, nama, nip: document.getElementById('idNip').value.trim(), madrasah: document.getElementById('idMadrasah').value.trim(), kabKota: document.getElementById('idKabKota').value.trim() };
+      if (!kodeAkses) {
+        showToast('Masukkan Kode Akses Diklat dari panitia terlebih dahulu.', 'warn');
+        openView('home');
+        document.getElementById('idKodeAkses').focus();
+        return null;
+      }
+      return { jenjang, nama, nip: document.getElementById('idNip').value.trim(), madrasah: document.getElementById('idMadrasah').value.trim(), kabKota: document.getElementById('idKabKota').value.trim(), kodeAkses };
     }
 
     // NAVIGASI VIEW
@@ -1545,10 +1527,14 @@
         `;
       }).join('');
       const pct = Math.round((doneCount / PROGRESS_KEYS.length) * 100);
-      document.getElementById('topProgressCount').textContent = `${doneCount}/${PROGRESS_KEYS.length}`;
-      document.getElementById('homeProgressPct').textContent = `${pct}%`;
-      document.getElementById('homeProgressText').textContent = `${doneCount} dari ${PROGRESS_KEYS.length} tagihan`;
-      document.getElementById('homeProgressBar').style.width = `${pct}%`;
+      const topEl = document.getElementById('topProgressCount');
+      if (topEl) topEl.textContent = `${doneCount}/${PROGRESS_KEYS.length}`;
+      const homePct = document.getElementById('homeProgressPct');
+      if (homePct) homePct.textContent = `${pct}%`;
+      const homeText = document.getElementById('homeProgressText');
+      if (homeText) homeText.textContent = `${doneCount} dari ${PROGRESS_KEYS.length} tagihan`;
+      const homeBar = document.getElementById('homeProgressBar');
+      if (homeBar) homeBar.style.width = `${pct}%`;
     }
 
     function fileToBase64(file) {
